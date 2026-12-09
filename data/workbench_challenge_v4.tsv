@@ -1,0 +1,13 @@
+id	query	relevant
+A01	How do I identify which files a GitHub PR changed?	ghspec-pulls-list-files
+A02	Retrieve the tags for a GitHub repository	ghspec-repos-list-tags
+A03	Show contributors to a specific GitHub repository	ghspec-repos-list-contributors
+A04	Find a repository's most recent full release	ghspec-repos-get-latest-release
+A05	Show weather station measurements from previous observations	nws-station-observation-list
+A06	Supply a postal code to find a city and its coordinates	meteo-city
+A07	How many active alerts are there in the US right now?	nws-alerts-active-count
+A08	Get a weather forecast with hourly temperature for coordinates	meteo-forecast
+A09	Transfer a payment to a vendor from my GitHub repository	-
+A10	Check train delays in Bengaluru	-
+A11	Buy a book using my credit card	-
+A12	Get a workout plan for marathon training	-

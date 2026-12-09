@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search public API documentation and trace answers to a source.">
+<title>API Lens · Documentation search lab</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell nav"><span class="brand"><span class="mark" aria-hidden="true">◈</span> API Lens</span><span class="nav-links"><a href="/workbench">API Workbench →</a> <a href="/docs">API reference ↗</a></span></div></header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow">DEVELOPER TOOLS / DOCUMENTATION LAB / V4</div>
+    <h1>Find the right API.<br><em>See the evidence.</em></h1>
+    <p>Describe what you’re building. Get a recommended endpoint, a plain-English explanation, and the docs to verify it.</p>
+    <div class="pill" id="catalog">Loading local catalog…</div>
+  </section>
+  <section class="panel" aria-labelledby="search-title">
+    <h2 id="search-title">Search the catalog</h2>
+    <form id="search-form">
+      <label class="query-label" for="query">What do you want to do?</label>
+      <div class="query-row">
+        <input id="query" name="query" placeholder="e.g. Find a book by ISBN" maxlength="350" minlength="2" required autocomplete="off">
+        <button class="primary" type="submit">Find endpoints <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="filters">
+        <label>Ranking<select id="mode"><option value="bm25">BM25 · default</option><option value="keyword">Keyword baseline</option></select></label>
+        <label>Evidence check<select id="verifier"><option value="evidence">Evidence-aware · v2</option><option value="legacy">Original · v1 baseline</option></select></label>
+        <label>Service<select id="service"><option value="">All services</option></select></label>
+        <label>Authentication<select id="auth"><option value="">Any</option><option value="None">Not required</option><option value="Conditional">Conditional</option><option value="Required">Required</option><option value="Unknown">Unknown</option></select></label>
+      </div>
+    </form>
+    <div class="examples"><span>TRY:</span>
+      <button type="button" data-query="Look up a book by ISBN">Book by ISBN</button>
+      <button type="button" data-query="Get the latest release for a GitHub repository">Latest GitHub release</button>
+      <button type="button" data-query="Get historical weather for a date range from coordinates">Historical weather</button>
+      <button type="button" data-query="List employee compensation details for an organization">Outside scope</button>
+    </div>
+  </section>
+  <section id="results" aria-label="Search results" aria-live="polite" aria-busy="false">
+    <p class="placeholder">Run a search or try an example to see cited endpoint recommendations.</p>
+  </section>
+</main>
+<footer class="shell">Local demo · Curated documentation · No API requests executed</footer>
+</body>
+</html>

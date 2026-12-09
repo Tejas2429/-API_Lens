@@ -1,0 +1,676 @@
+[
+  {
+    "id": "open-meteo",
+    "name": "Open-Meteo",
+    "category": "weather",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "noncommercial",
+    "plan": "Free public API",
+    "limit": "10,000 calls/day on the free endpoint; see the provider's other limits and counting rules.",
+    "fit": "Best starting point for a no-signup personal weather demo.",
+    "tradeoff": "The forecast takes coordinates. Free hosted use is non-commercial, with no uptime guarantee.",
+    "pricing": "https://open-meteo.com/en/pricing",
+    "docs": "https://open-meteo.com/en/docs",
+    "setup": "For a different city, use the provider’s geocoder first, choose the right match, then copy its latitude and longitude into these fields.",
+    "origin": "https://api.open-meteo.com",
+    "requests": {
+      "current": {
+        "path": "/v1/forecast",
+        "fields": [
+          {
+            "name": "latitude",
+            "label": "Latitude",
+            "example": "12.97",
+            "help": "North/south coordinate from −90 to 90.",
+            "kind": "latitude"
+          },
+          {
+            "name": "longitude",
+            "label": "Longitude",
+            "example": "77.59",
+            "help": "East/west coordinate from −180 to 180.",
+            "kind": "longitude"
+          }
+        ],
+        "query": {
+          "latitude": "{latitude}",
+          "longitude": "{longitude}",
+          "current": "temperature_2m,wind_speed_10m"
+        },
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "current": {
+            "temperature_2m": 24.1,
+            "wind_speed_10m": 8.2
+          },
+          "current_units": {
+            "temperature_2m": "°C",
+            "wind_speed_10m": "km/h"
+          }
+        },
+        "read": "Look at current.temperature_2m and use current_units.temperature_2m for the unit."
+      },
+      "forecast": {
+        "path": "/v1/forecast",
+        "fields": [
+          {
+            "name": "latitude",
+            "label": "Latitude",
+            "example": "12.97",
+            "help": "North/south coordinate from −90 to 90.",
+            "kind": "latitude"
+          },
+          {
+            "name": "longitude",
+            "label": "Longitude",
+            "example": "77.59",
+            "help": "East/west coordinate from −180 to 180.",
+            "kind": "longitude"
+          }
+        ],
+        "query": {
+          "latitude": "{latitude}",
+          "longitude": "{longitude}",
+          "daily": "temperature_2m_max,temperature_2m_min",
+          "forecast_days": "3",
+          "timezone": "auto"
+        },
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "daily": {
+            "time": [
+              "YYYY-MM-DD"
+            ],
+            "temperature_2m_max": [
+              28.1
+            ],
+            "temperature_2m_min": [
+              19.4
+            ]
+          }
+        },
+        "read": "The arrays line up: daily.time[0] is the day for temperature_2m_max[0] and temperature_2m_min[0]."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "weatherapi",
+    "name": "WeatherAPI.com",
+    "category": "weather",
+    "auth": "key",
+    "billing": "check",
+    "commercial": "allowed",
+    "plan": "Free account plan",
+    "limit": "100,000 calls/month; current weather and up to a 3-day forecast on Free.",
+    "fit": "Easy to start with a city name, including for commercial projects under the provider terms.",
+    "tradeoff": "Requires a provider account and key. The optional trial is separate from the ongoing Free plan.",
+    "pricing": "https://www.weatherapi.com/pricing",
+    "docs": "https://www.weatherapi.com/docs/getting-started/",
+    "setup": "Create a Free account, open its API dashboard, and keep the key in a local environment variable. The q parameter accepts a city name.",
+    "origin": "https://api.weatherapi.com",
+    "requests": {
+      "current": {
+        "path": "/v1/current.json",
+        "fields": [
+          {
+            "name": "city",
+            "label": "City",
+            "example": "Bengaluru",
+            "help": "For an ambiguous name, add a country or use coordinates.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "q": "{city}",
+          "aqi": "no"
+        },
+        "body": {},
+        "key": {
+          "param": "key",
+          "env": "WEATHERAPI_KEY"
+        },
+        "method": "GET",
+        "sample": {
+          "location": {
+            "name": "Bengaluru"
+          },
+          "current": {
+            "temp_c": 24.1,
+            "condition": {
+              "text": "Partly cloudy"
+            }
+          }
+        },
+        "read": "current.temp_c is temperature in Celsius; current.condition.text is the description."
+      },
+      "forecast": {
+        "path": "/v1/forecast.json",
+        "fields": [
+          {
+            "name": "city",
+            "label": "City",
+            "example": "Bengaluru",
+            "help": "For an ambiguous name, add a country or use coordinates.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "q": "{city}",
+          "days": "3",
+          "aqi": "no"
+        },
+        "body": {},
+        "key": {
+          "param": "key",
+          "env": "WEATHERAPI_KEY"
+        },
+        "method": "GET",
+        "sample": {
+          "forecast": {
+            "forecastday": [
+              {
+                "date": "YYYY-MM-DD",
+                "day": {
+                  "maxtemp_c": 28.1
+                }
+              }
+            ]
+          }
+        },
+        "read": "Each item in forecast.forecastday is one day; day.maxtemp_c is that day's highest temperature."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "openweather",
+    "name": "OpenWeather",
+    "category": "weather",
+    "auth": "key",
+    "billing": "check",
+    "commercial": "allowed",
+    "plan": "Free access plan",
+    "limit": "60 calls/minute and 1,000,000/month are listed for free access, including Current Weather. One Call is a separate pay-per-call product.",
+    "fit": "An alternative for current conditions; the request can return Celsius directly.",
+    "tradeoff": "The starter uses coordinates and an API key. Commercial use is subject to the provider licence; check attribution and access terms.",
+    "pricing": "https://openweathermap.org/price",
+    "docs": "https://openweathermap.org/api/current",
+    "setup": "Use the free Current Weather API, not the separate One Call subscription. Enter latitude and longitude and set your key locally.",
+    "origin": "https://api.openweathermap.org",
+    "requests": {
+      "current": {
+        "path": "/data/2.5/weather",
+        "fields": [
+          {
+            "name": "latitude",
+            "label": "Latitude",
+            "example": "12.97",
+            "help": "North/south coordinate from −90 to 90.",
+            "kind": "latitude"
+          },
+          {
+            "name": "longitude",
+            "label": "Longitude",
+            "example": "77.59",
+            "help": "East/west coordinate from −180 to 180.",
+            "kind": "longitude"
+          }
+        ],
+        "query": {
+          "lat": "{latitude}",
+          "lon": "{longitude}",
+          "units": "metric"
+        },
+        "body": {},
+        "key": {
+          "param": "appid",
+          "env": "OPENWEATHER_API_KEY"
+        },
+        "method": "GET",
+        "sample": {
+          "main": {
+            "temp": 24.1
+          },
+          "weather": [
+            {
+              "description": "scattered clouds"
+            }
+          ]
+        },
+        "read": "main.temp is Celsius when units=metric. The first weather element contains a description."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "frankfurter",
+    "name": "Frankfurter",
+    "category": "currency",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "allowed",
+    "plan": "Free public API",
+    "limit": "No API key. The provider documents abuse-prevention rate limiting, not a daily or monthly quota.",
+    "fit": "Get a reference exchange rate for one currency pair without an account.",
+    "tradeoff": "Reference rates are not live market quotes. Check the data terms when selecting a specific underlying provider.",
+    "pricing": "https://frankfurter.dev/#faq",
+    "docs": "https://frankfurter.dev/#rate",
+    "setup": "Choose a base and target currency. To estimate a conversion, multiply the amount by rate in your app.",
+    "origin": "https://api.frankfurter.dev",
+    "requests": {
+      "rates": {
+        "path": "/v2/rate/{base}/{quote}",
+        "fields": [
+          {
+            "name": "base",
+            "label": "Base currency",
+            "example": "USD",
+            "help": "Three-letter currency code, e.g. USD.",
+            "kind": "currency"
+          },
+          {
+            "name": "quote",
+            "label": "Target currency",
+            "example": "INR",
+            "help": "Three-letter currency code, e.g. INR.",
+            "kind": "currency"
+          }
+        ],
+        "query": {},
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "base": "USD",
+          "quote": "INR",
+          "rate": 83.2,
+          "date": "YYYY-MM-DD"
+        },
+        "read": "Multiply your amount in the base currency by rate. date is the observation date, not a live trade timestamp."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "exchangerate",
+    "name": "ExchangeRate-API Open Access",
+    "category": "currency",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "allowed",
+    "plan": "Free Open Access endpoint",
+    "limit": "Updates once daily; provider recommends caching and documents rate limiting. No key or signup for this endpoint.",
+    "fit": "Get many target currencies for the same base in one response.",
+    "tradeoff": "Attribution required. No redistribution of the rate data; review provider terms. Not a live trading feed.",
+    "pricing": "https://www.exchangerate-api.com/docs/free",
+    "docs": "https://www.exchangerate-api.com/docs/free",
+    "setup": "Choose a base currency. Cache the response instead of requesting it repeatedly, and add provider attribution.",
+    "origin": "https://open.er-api.com",
+    "requests": {
+      "rates": {
+        "path": "/v6/latest/{base}",
+        "fields": [
+          {
+            "name": "base",
+            "label": "Base currency",
+            "example": "USD",
+            "help": "Three-letter currency code, e.g. USD.",
+            "kind": "currency"
+          }
+        ],
+        "query": {},
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "result": "success",
+          "base_code": "USD",
+          "rates": {
+            "INR": 83.2,
+            "EUR": 0.91
+          }
+        },
+        "read": "Read rates.INR for INR, or replace INR with your target currency code."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "open-library",
+    "name": "Open Library",
+    "category": "books",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "check",
+    "plan": "Free low-volume public API",
+    "limit": "1 request/second by default; 3/second for appropriately identified requests.",
+    "fit": "Search book and author metadata without a key.",
+    "tradeoff": "Not for bulk metadata downloads. This does not provide unrestricted full-text downloads.",
+    "pricing": "https://openlibrary.org/developers/api",
+    "docs": "https://openlibrary.org/dev/docs/api/search",
+    "setup": "Use a title, author or ISBN as the search input. Identify your app as directed by Open Library for regular usage.",
+    "origin": "https://openlibrary.org",
+    "requests": {
+      "search": {
+        "path": "/search.json",
+        "fields": [
+          {
+            "name": "query",
+            "label": "Title, author or ISBN search",
+            "example": "Pride and Prejudice",
+            "help": "Start with a book title.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "q": "{query}",
+          "limit": "3"
+        },
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "numFound": 1,
+          "docs": [
+            {
+              "title": "Pride and Prejudice",
+              "author_name": [
+                "Jane Austen"
+              ]
+            }
+          ]
+        },
+        "read": "docs is the result list; use title and author_name. No matches means the list is empty."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "google-books",
+    "name": "Google Books",
+    "category": "books",
+    "auth": "key",
+    "billing": "check",
+    "commercial": "check",
+    "plan": "Project quota",
+    "limit": "Public resource requests need an application identifier. Check the quota assigned to your Google Cloud project; no universal allowance is claimed here.",
+    "fit": "Search volume metadata, with preview information when the provider has it.",
+    "tradeoff": "An API key is needed in this starter. Preview and full-text availability vary; check usage terms.",
+    "pricing": "https://developers.google.com/books/docs/v1/using#APIKey",
+    "docs": "https://developers.google.com/books/docs/v1/using#PerformingSearch",
+    "setup": "Enable the Books API in a Google Cloud project and set a restricted API key locally.",
+    "origin": "https://www.googleapis.com",
+    "requests": {
+      "search": {
+        "path": "/books/v1/volumes",
+        "fields": [
+          {
+            "name": "query",
+            "label": "Title, author or ISBN search",
+            "example": "Pride and Prejudice",
+            "help": "Start with a book title.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "q": "{query}",
+          "maxResults": "3"
+        },
+        "body": {},
+        "key": {
+          "param": "key",
+          "env": "GOOGLE_BOOKS_API_KEY"
+        },
+        "method": "GET",
+        "sample": {
+          "totalItems": 1,
+          "items": [
+            {
+              "volumeInfo": {
+                "title": "Pride and Prejudice",
+                "authors": [
+                  "Jane Austen"
+                ]
+              }
+            }
+          ]
+        },
+        "read": "items[0].volumeInfo contains title and authors for the first result, when a result exists."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "mymemory",
+    "name": "MyMemory by Translated",
+    "category": "translation",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "check",
+    "plan": "Free anonymous access",
+    "limit": "5,000 characters/day for anonymous use. This starter enforces the documented 500-byte request text limit.",
+    "fit": "Try a small translation without creating an account.",
+    "tradeoff": "Translation-memory output can vary by language pair. Don't submit sensitive text and don't assume a production SLA.",
+    "pricing": "https://mymemory.translated.net/doc/usagelimits.php",
+    "docs": "https://mymemory.translated.net/doc/spec.php",
+    "setup": "Enter short text and source/target language codes. This is a quick test, not a guarantee of quality or pair availability.",
+    "origin": "https://api.mymemory.translated.net",
+    "requests": {
+      "translate": {
+        "path": "/get",
+        "fields": [
+          {
+            "name": "text",
+            "label": "Text to translate",
+            "example": "ನಮಸ್ಕಾರ",
+            "help": "Use short, non-confidential text.",
+            "kind": "translation"
+          },
+          {
+            "name": "source",
+            "label": "Source language",
+            "example": "kn",
+            "help": "Two-letter language code: kn for Kannada.",
+            "kind": "language"
+          },
+          {
+            "name": "target",
+            "label": "Target language",
+            "example": "en",
+            "help": "Two-letter language code: en for English.",
+            "kind": "language"
+          }
+        ],
+        "query": {
+          "q": "{text}",
+          "langpair": "{source}|{target}"
+        },
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "responseData": {
+            "translatedText": "Hello"
+          },
+          "responseStatus": 200
+        },
+        "read": "responseData.translatedText holds the suggested translation. Check responseStatus as well as the HTTP status."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "google-translate",
+    "name": "Google Cloud Translation Basic",
+    "category": "translation",
+    "auth": "key",
+    "billing": "required",
+    "commercial": "check",
+    "plan": "Monthly free credit; billing required",
+    "limit": "First 500,000 characters/month for standard NMT are covered by the documented monthly credit. Usage beyond it can incur charges.",
+    "fit": "An option when you need documented Kannada language support and can set up a Cloud project.",
+    "tradeoff": "Billing must be enabled. The credit does not make it a no-billing service.",
+    "pricing": "https://cloud.google.com/products/translate/pricing",
+    "docs": "https://docs.cloud.google.com/translate/docs/translate-text",
+    "setup": "Enable Cloud Translation and billing, check the pricing, and configure an API key locally. The starter uses the Basic v2 JSON POST request.",
+    "origin": "https://translation.googleapis.com",
+    "requests": {
+      "translate": {
+        "path": "/language/translate/v2",
+        "fields": [
+          {
+            "name": "text",
+            "label": "Text to translate",
+            "example": "ನಮಸ್ಕಾರ",
+            "help": "Use short, non-confidential text.",
+            "kind": "translation"
+          },
+          {
+            "name": "source",
+            "label": "Source language",
+            "example": "kn",
+            "help": "Two-letter language code: kn for Kannada.",
+            "kind": "language"
+          },
+          {
+            "name": "target",
+            "label": "Target language",
+            "example": "en",
+            "help": "Two-letter language code: en for English.",
+            "kind": "language"
+          }
+        ],
+        "query": {},
+        "body": {
+          "q": "{text}",
+          "source": "{source}",
+          "target": "{target}",
+          "format": "text"
+        },
+        "key": {
+          "param": "key",
+          "env": "GOOGLE_TRANSLATE_API_KEY"
+        },
+        "method": "POST",
+        "sample": {
+          "data": {
+            "translations": [
+              {
+                "translatedText": "Hello"
+              }
+            ]
+          }
+        },
+        "read": "data.translations[0].translatedText is the first translation."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "geoapify",
+    "name": "Geoapify Geocoding",
+    "category": "geocoding",
+    "auth": "key",
+    "billing": "no",
+    "commercial": "check",
+    "plan": "Free account plan",
+    "limit": "3,000 credits/day shared across free projects; one standard geocoding request normally costs one credit.",
+    "fit": "Find coordinates for an address with a documented geocoding endpoint.",
+    "tradeoff": "Needs a key. Check attribution, coverage, and other usage terms for your application.",
+    "pricing": "https://www.geoapify.com/get-started-with-maps-api/",
+    "docs": "https://apidocs.geoapify.com/docs/geocoding/",
+    "setup": "Create a free project, then set its key locally. Use a public example address for your first request.",
+    "origin": "https://api.geoapify.com",
+    "requests": {
+      "geocode": {
+        "path": "/v1/geocode/search",
+        "fields": [
+          {
+            "name": "address",
+            "label": "Address or place name",
+            "example": "Bengaluru, India",
+            "help": "Enter a public address or city, not a private address unless needed.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "text": "{address}",
+          "limit": "3",
+          "format": "json"
+        },
+        "body": {},
+        "key": {
+          "param": "apiKey",
+          "env": "GEOAPIFY_API_KEY"
+        },
+        "method": "GET",
+        "sample": {
+          "results": [
+            {
+              "formatted": "Bengaluru, India",
+              "lat": 12.97,
+              "lon": 77.59
+            }
+          ]
+        },
+        "read": "Choose the right result by formatted address, then read lat and lon."
+      }
+    },
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "open-meteo-geocoding",
+    "name": "Open-Meteo Geocoding",
+    "category": "geocoding",
+    "auth": "none",
+    "billing": "no",
+    "commercial": "noncommercial",
+    "plan": "Free public API",
+    "limit": "Free non-commercial Open-Meteo plan lists 10,000 API calls/day. See its plan and counting rules.",
+    "fit": "Look up a city name or postal code without a key.",
+    "tradeoff": "A city/postcode search, not guaranteed street-level address matching. Free hosted use is non-commercial.",
+    "pricing": "https://open-meteo.com/en/pricing",
+    "docs": "https://open-meteo.com/en/docs/geocoding-api",
+    "setup": "Enter a city, then select the result with the right country and region.",
+    "origin": "https://geocoding-api.open-meteo.com",
+    "requests": {
+      "geocode": {
+        "path": "/v1/search",
+        "fields": [
+          {
+            "name": "name",
+            "label": "City or postal code",
+            "example": "Bengaluru",
+            "help": "Use a city name or postal code.",
+            "kind": "text"
+          }
+        ],
+        "query": {
+          "name": "{name}",
+          "count": "3"
+        },
+        "body": {},
+        "key": null,
+        "method": "GET",
+        "sample": {
+          "results": [
+            {
+              "name": "Bengaluru",
+              "country": "India",
+              "latitude": 12.97,
+              "longitude": 77.59
+            }
+          ]
+        },
+        "read": "Read results. Check name and country before using latitude and longitude."
+      }
+    },
+    "checked": "2026-12-09"
+  }
+]

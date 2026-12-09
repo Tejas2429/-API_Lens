@@ -1,0 +1,246 @@
+{
+  "metrics": {
+    "answerable": 14,
+    "out_of_scope": 6,
+    "top1_correct": 14,
+    "top3_contains_match": 14,
+    "out_of_scope_with_candidates": 0
+  },
+  "catalog_sha256": "16f57eaaf0429eaf96b6f4b062eef7ee3aeca9926343d4d70ecb62f2dca4db54",
+  "questions_sha256": "9e27edab12d41b6a84cebbf16b70b166d365580c7802a866c75fd0c9f4a3e179",
+  "outcomes": [
+    {
+      "id": "W01",
+      "query": "List files changed by a pull request",
+      "expected": [
+        "ghspec-pulls-list-files"
+      ],
+      "top3": [
+        "ghspec-pulls-list-files",
+        "ghspec-pulls-list",
+        "ghspec-pulls-get"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W02",
+      "query": "Get the latest published release for a GitHub repository",
+      "expected": [
+        "ghspec-repos-get-latest-release"
+      ],
+      "top3": [
+        "ghspec-repos-get-latest-release",
+        "ghspec-repos-list-releases"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W03",
+      "query": "Get the programming languages used by a repository",
+      "expected": [
+        "ghspec-repos-list-languages"
+      ],
+      "top3": [
+        "ghspec-repos-list-languages",
+        "ghspec-repos-get-latest-release"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W04",
+      "query": "Find a GitHub profile by username",
+      "expected": [
+        "ghspec-users-get-by-username"
+      ],
+      "top3": [
+        "ghspec-users-get-by-username",
+        "ghspec-users-list-followers-for-user"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W05",
+      "query": "Search GitHub repositories by keyword",
+      "expected": [
+        "ghspec-search-repos"
+      ],
+      "top3": [
+        "ghspec-search-repos",
+        "ghspec-repos-get",
+        "ghspec-repos-get-content"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W06",
+      "query": "List commits in a repository",
+      "expected": [
+        "ghspec-repos-list-commits"
+      ],
+      "top3": [
+        "ghspec-repos-list-commits",
+        "ghspec-repos-list-contributors",
+        "ghspec-repos-get-commit"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W07",
+      "query": "Find who follows a GitHub user",
+      "expected": [
+        "ghspec-users-list-followers-for-user"
+      ],
+      "top3": [
+        "ghspec-users-list-followers-for-user",
+        "ghspec-users-get-by-username"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W08",
+      "query": "Get the latest observation for a US weather station",
+      "expected": [
+        "nws-station-observation-latest"
+      ],
+      "top3": [
+        "nws-station-observation-latest",
+        "nws-station-observation-list"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W09",
+      "query": "Get US hourly weather forecast for a grid point",
+      "expected": [
+        "nws-gridpoint-forecast-hourly"
+      ],
+      "top3": [
+        "nws-gridpoint-forecast-hourly",
+        "nws-gridpoint-forecast",
+        "meteo-forecast"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W10",
+      "query": "Count active weather alerts in the US",
+      "expected": [
+        "nws-alerts-active-count"
+      ],
+      "top3": [
+        "nws-alerts-active-count",
+        "nws-alerts-active"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W11",
+      "query": "Find US forecast grid coordinates for a latitude and longitude",
+      "expected": [
+        "nws-point"
+      ],
+      "top3": [
+        "nws-point",
+        "nws-gridpoint-forecast",
+        "nws-gridpoint-forecast-hourly"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W12",
+      "query": "Display definitions from the weather service glossary",
+      "expected": [
+        "nws-glossary"
+      ],
+      "top3": [
+        "nws-glossary"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W13",
+      "query": "Look up a city name and find its coordinates",
+      "expected": [
+        "meteo-city"
+      ],
+      "top3": [
+        "meteo-city",
+        "ghspec-search-repos"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W14",
+      "query": "Open-Meteo forecast for coordinates",
+      "expected": [
+        "meteo-forecast"
+      ],
+      "top3": [
+        "meteo-forecast"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "W15",
+      "query": "Accept a payment from a customer",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "W16",
+      "query": "Track a parcel in the mail",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "W17",
+      "query": "Book a dentist appointment",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "W18",
+      "query": "Get a book by ISBN",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "W19",
+      "query": "Payroll compensation for a GitHub user",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "W20",
+      "query": "Translate a document to Kannada",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    }
+  ]
+}

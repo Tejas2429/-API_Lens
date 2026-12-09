@@ -1,0 +1,23 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Example Inventory", "version": "1.0.0" },
+  "security": [{ "token": [] }],
+  "components": {
+    "securitySchemes": { "token": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/items": {
+      "get": {
+        "summary": "List inventory items",
+        "description": "Return the currently listed inventory items.",
+        "security": [],
+        "responses": { "200": { "description": "Inventory items" } }
+      },
+      "post": {
+        "summary": "Create an inventory item",
+        "description": "Add a new item to the inventory list.",
+        "responses": { "201": { "description": "Created item" } }
+      }
+    }
+  }
+}

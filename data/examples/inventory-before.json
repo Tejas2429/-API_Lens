@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "operations": [
+    {
+      "id": "inventory-items",
+      "operation_id": "list-items",
+      "service": "Fictional Inventory",
+      "title": "List items",
+      "method": "GET",
+      "path": "/items",
+      "base_url": "https://example.org",
+      "docs_url": "https://example.org/docs",
+      "authentication": "None",
+      "parameters": [
+        {
+          "name": "limit",
+          "location": "query",
+          "type": "integer",
+          "maximum": 100,
+          "scalar": true
+        }
+      ],
+      "source": {
+        "provider": "Fictional Inventory",
+        "version": "1",
+        "url": "https://example.org/spec",
+        "retrieved_on": "2026-12-09",
+        "sha256": "fa4360c183710741124981b6318c5204924679947ed0ff3db96d754f1c90a13e",
+        "kind": "reviewed_docs"
+      }
+    },
+    {
+      "id": "inventory-legacy",
+      "operation_id": "list-legacy",
+      "service": "Fictional Inventory",
+      "title": "List legacy",
+      "method": "GET",
+      "path": "/legacy",
+      "base_url": "https://example.org",
+      "docs_url": "https://example.org/docs",
+      "authentication": "None",
+      "parameters": [],
+      "source": {
+        "provider": "Fictional Inventory",
+        "version": "1",
+        "url": "https://example.org/spec",
+        "retrieved_on": "2026-12-09",
+        "sha256": "746561195c19095b778cd3cd245a27f3cbbba254018a4fd037be5f9cce730902",
+        "kind": "reviewed_docs"
+      }
+    }
+  ]
+}

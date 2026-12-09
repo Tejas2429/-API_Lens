@@ -1,0 +1,21 @@
+id	query	relevant
+W01	List files changed by a pull request	ghspec-pulls-list-files
+W02	Get the latest published release for a GitHub repository	ghspec-repos-get-latest-release
+W03	Get the programming languages used by a repository	ghspec-repos-list-languages
+W04	Find a GitHub profile by username	ghspec-users-get-by-username
+W05	Search GitHub repositories by keyword	ghspec-search-repos
+W06	List commits in a repository	ghspec-repos-list-commits
+W07	Find who follows a GitHub user	ghspec-users-list-followers-for-user
+W08	Get the latest observation for a US weather station	nws-station-observation-latest
+W09	Get US hourly weather forecast for a grid point	nws-gridpoint-forecast-hourly
+W10	Count active weather alerts in the US	nws-alerts-active-count
+W11	Find US forecast grid coordinates for a latitude and longitude	nws-point
+W12	Display definitions from the weather service glossary	nws-glossary
+W13	Look up a city name and find its coordinates	meteo-city
+W14	Open-Meteo forecast for coordinates	meteo-forecast
+W15	Accept a payment from a customer	-
+W16	Track a parcel in the mail	-
+W17	Book a dentist appointment	-
+W18	Get a book by ISBN	-
+W19	Payroll compensation for a GitHub user	-
+W20	Translate a document to Kannada	-

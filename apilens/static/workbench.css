@@ -1,0 +1,32 @@
+.nav-links{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap;font-size:.88rem}
+.hero.compact{padding-bottom:1rem}
+.workbench-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.9rem;margin:1rem 0}
+.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.flow-grid button,.op-list button{width:100%;text-align:left;padding:.7rem;background:#101827;line-height:1.35}
+.flow-grid button[aria-pressed="true"],.op-list button[aria-pressed="true"]{border-color:var(--accent)}
+.flow-grid small,.op-list small{display:block;color:var(--muted);margin-top:.3rem;overflow-wrap:anywhere}
+.flow-detail{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.65rem}
+.flow-detail ol{padding-left:1.4rem}.flow-detail li{margin-bottom:.65rem}
+.flow-detail button{margin:.4rem .55rem .1rem 0;padding:.34rem .62rem}
+.workbench-grid .query-row{flex-wrap:wrap}
+.workbench-grid .query-row input{flex-basis:min(220px,100%)}
+.op-list{display:grid;gap:.38rem;max-height:535px;overflow:auto;padding:2px}
+#operation-detail .route,#draft-result pre{overflow-wrap:anywhere}
+.field-list{display:grid;gap:.6rem;margin:.7rem 0}
+.field-list label{display:grid;gap:.2rem}
+.field-list input,.field-list select{width:100%;font-size:.94rem}
+.field-list small{color:var(--muted);font-size:.78rem}
+#draft-result{margin-top:1rem}
+#draft-result pre{background:#0d1420;padding:.7rem;border-radius:8px;white-space:pre-wrap;font-size:.82rem}
+#operation-detail details{margin:.8rem 0}.workbench-grid summary{cursor:pointer;color:var(--blue)}
+.auth-note{border-left:3px solid var(--accent);padding-left:.65rem}
+@media(max-width:710px){.workbench-grid,.flow-grid{grid-template-columns:minmax(0,1fr)}}
+.inline {display:flex;gap:.45rem;align-items:center;margin-top:.6rem}
+.compare {margin:1rem 0 1.3rem}
+.compare input[type=file] {width:100%;max-width:100%;font-size:.83rem}
+#compare-snapshots button{margin-top:.75rem}
+#comparison{margin-top:1rem}
+.diff-list{display:grid;gap:.5rem;padding:0;list-style:none}
+.diff-list li{padding:.65rem;border:1px solid var(--line);border-radius:.5rem;overflow-wrap:anywhere}
+.handoff{padding:.65rem;border:1px solid var(--line);border-radius:.65rem}
+.handoff summary{color:var(--blue);cursor:pointer}.handoff textarea{font:inherit;color:var(--fg);background:#101827;border:1px solid var(--line);border-radius:.5rem;padding:.55rem;width:100%}

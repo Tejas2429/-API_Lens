@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "operations": [
+    {
+      "id": "inventory-items",
+      "operation_id": "list-items",
+      "service": "Fictional Inventory",
+      "title": "List items",
+      "method": "GET",
+      "path": "/items",
+      "base_url": "https://example.org",
+      "docs_url": "https://example.org/docs",
+      "authentication": "Required",
+      "parameters": [
+        {
+          "name": "limit",
+          "location": "query",
+          "type": "integer",
+          "maximum": 25,
+          "scalar": true
+        },
+        {
+          "name": "warehouse",
+          "location": "query",
+          "type": "string",
+          "required": true,
+          "scalar": true
+        }
+      ],
+      "source": {
+        "provider": "Fictional Inventory",
+        "version": "2",
+        "url": "https://example.org/spec",
+        "retrieved_on": "2026-12-09",
+        "sha256": "fb40114bf9e85952069917692b0d035199b79ddb49c4a63da7c3e046a32fb17a",
+        "kind": "reviewed_docs"
+      }
+    },
+    {
+      "id": "inventory-metrics",
+      "operation_id": "list-metrics",
+      "service": "Fictional Inventory",
+      "title": "List metrics",
+      "method": "GET",
+      "path": "/metrics",
+      "base_url": "https://example.org",
+      "docs_url": "https://example.org/docs",
+      "authentication": "Required",
+      "parameters": [],
+      "source": {
+        "provider": "Fictional Inventory",
+        "version": "2",
+        "url": "https://example.org/spec",
+        "retrieved_on": "2026-12-09",
+        "sha256": "70eca19c9aa22a0e475819830526e3beee3425f8f341b7988719025a65f5da25",
+        "kind": "reviewed_docs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+id	family	cues
+gh-repo	detail	repository metadata description visibility default branch owner project details public private
+gh-user-repos	list	browse list public repositories owned user developer account
+gh-create-repo	create	create start new repository own personal account name
+gh-org-repos	list	browse list repositories organization owned organization
+gh-list-issues	list	list browse issues bug reports state open label repository
+gh-issue	detail	single issue identifier number details status state repository
+gh-create-issue	create	open submit file create issue bug report ticket title body
+gh-search-repos	search	search projects repositories across github query qualifier language stars
+gh-search-issues	search	search issue text pull requests query across
+gh-search-code	search	search source code text authentication token
+gh-list-pr	list	list open pull requests PR branch state repository
+gh-get-pr	detail	pull request PR details single number state status
+gh-pr-files	detail	pull request PR files changes changed modified filenames diff
+gh-releases	list	list browse releases published repository tags project
+gh-latest	latest	latest newest stable full release skip draft prerelease
+meteo-forecast	forecast	forecast current future projected next day rainfall rain temperature precipitation wind hourly daily latitude longitude location
+meteo-history	history	historical archive past dates range temperature estimates latitude longitude location
+meteo-city	geocode	geocode place town city postal code name coordinates latitude longitude location
+ol-search	search	search books works author novelist title catalog
+ol-isbn	detail	lookup book ISBN identifier metadata JSON
+usgs-query	search	find search events earthquake seismic magnitude geographic geojson location records time filter
+usgs-count	count	count tally earthquake seismic tremor number total filter dates region
+poke-pokemon	detail	pokemon pokedex pokemon name stats elemental types moves sprites identifier
+poke-evo	detail	pokemon species evolution chain evolved conditions

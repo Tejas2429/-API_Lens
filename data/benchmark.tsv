@@ -1,0 +1,51 @@
+id	query	relevant
+Q01	Show the metadata and default branch of one GitHub repository.	gh-repo
+Q02	Which public repositories belong to a GitHub account?	gh-user-repos
+Q03	Start a brand-new repository in my own GitHub account.	gh-create-repo
+Q04	Retrieve every repository owned by a GitHub organization.	gh-org-repos
+Q05	List open issues with a label for a specific repo.	gh-list-issues
+Q06	Get the issue numbered 18 in one repository.	gh-issue
+Q07	File a bug report with a title and body on a repository.	gh-create-issue
+Q08	Find Python projects on GitHub ordered by stars.	gh-search-repos
+Q09	Query issue text across multiple GitHub repositories.	gh-search-issues
+Q10	Search for matching code using a GitHub REST token.	gh-search-code
+Q11	List open pull requests for a repo by branch.	gh-list-pr
+Q12	Read the details for a specific pull request number.	gh-get-pr
+Q13	Which files changed in a pull request?	gh-pr-files
+Q14	List all published releases for a project.	gh-releases
+Q15	Get the latest stable GitHub release, skipping prereleases.	gh-latest
+Q16	Get tomorrow's hourly wind forecast for latitude and longitude.	meteo-forecast
+Q17	Fetch past weather for a location between two dates.	meteo-history
+Q18	Convert a postal code into latitude and longitude.	meteo-city
+Q19	Find a book when I know part of its title and author.	ol-search
+Q20	Fetch JSON book metadata for ISBN 9780140328721.	ol-isbn
+Q21	Find earthquake events above magnitude 5 and return GeoJSON.	usgs-query
+Q22	Tell me how many earthquakes matched a regional filter.	usgs-count
+Q23	Get Pikachu's stats and sprites by name.	poke-pokemon
+Q24	Find the species and conditions for a Pokémon evolution chain.	poke-evo
+Q25	What services let me look up books by title or ISBN?	ol-search,ol-isbn
+Q26	What endpoints give weather data for a coordinate, future or past?	meteo-forecast,meteo-history
+Q27	Show the full history of tagged releases, not just the latest.	gh-releases
+Q28	Get a repository's description and whether it is public or private.	gh-repo
+Q29	Open a ticket rather than just reading the existing issues.	gh-create-issue
+Q30	Return the number of seismic events, not their descriptions.	usgs-count
+Q31	Which Open Library API searches works by who wrote them?	ol-search
+Q32	Look up the best location match for a city name on Open-Meteo.	meteo-city
+Q33	Return prerelease-free information about the newest GitHub release.	gh-latest
+Q34	How can I query the Pokédex for stats and move data?	poke-pokemon
+Q35	Where can I fetch a project's pull request file diff summary?	gh-pr-files
+Q36	Get hourly rain forecasts given latitude and longitude.	meteo-forecast
+Q37	List earthquakes in a time window and convert the records to GeoJSON.	usgs-query
+Q38	Search all GitHub projects that match a language qualifier.	gh-search-repos
+Q39	Which endpoints let me browse user or organization repositories without a global text search?	gh-user-repos,gh-org-repos
+Q40	How do I get a digital copy of a signed employment contract?	-
+Q41	Send a payment and process refunds for a customer.	-
+Q42	Book a train seat to Mysuru.	-
+Q43	Get live stock quotes for NSE.	-
+Q44	Delete a GitHub repository through the catalog.	-
+Q45	Show traffic speed on a road in real time.	-
+Q46	Close a specific GitHub issue.	-
+Q47	Get parcel delivery status by tracking number.	-
+Q48	Find real-time weather radar imagery and storm cell velocity.	-
+Q49	Purchase a book by its ISBN.	-
+Q50	List employee compensation details for an organization.	-

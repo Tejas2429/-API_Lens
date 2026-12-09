@@ -1,0 +1,20 @@
+name: API Lens tests
+on: [push, pull_request]
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m apilens.evaluate
+      - run: python -m apilens.compare
+      - run: python -m apilens.verify_workbench --min-top1 14 --max-false-candidates 0
+      - run: python -m apilens.verify_workbench --questions data/workbench_challenge_v4.tsv --min-top1 7 --max-false-candidates 0
+      - run: python -m apilens.specdiff

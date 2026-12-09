@@ -1,0 +1,3040 @@
+{
+  "counts": {
+    "answerable": 39,
+    "unanswerable": 11
+  },
+  "catalog_size": 24,
+  "catalog_sha256": "68d9408b11cada24ee37c2965f75b6c7c3fc8940525b86fd054b537d89c042f1",
+  "benchmark_sha256": "7b4e52acc24142ffd9dc0e7c8dae6e2d7b81e24fc2def206911b9a2a278481f0",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": [
+    {
+      "mode": "keyword",
+      "recall_at_5": 0.9359,
+      "mrr_at_5": 0.8675,
+      "top1_relevant": 0.7949,
+      "correct_supported_answer": 0.641,
+      "false_abstentions": 11,
+      "out_of_scope_false_answers": 1,
+      "median_ms": 0.086,
+      "p95_ms": 0.24,
+      "cases": [
+        {
+          "id": "Q01",
+          "query": "Show the metadata and default branch of one GitHub repository.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q02",
+          "query": "Which public repositories belong to a GitHub account?",
+          "relevant": [
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-create-repo",
+            "gh-org-repos",
+            "gh-search-repos",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q03",
+          "query": "Start a brand-new repository in my own GitHub account.",
+          "relevant": [
+            "gh-create-repo"
+          ],
+          "ranked": [
+            "gh-create-repo",
+            "gh-create-issue",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q04",
+          "query": "Retrieve every repository owned by a GitHub organization.",
+          "relevant": [
+            "gh-org-repos"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q05",
+          "query": "List open issues with a label for a specific repo.",
+          "relevant": [
+            "gh-list-issues"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-create-issue",
+            "gh-pr-files",
+            "gh-issue",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q06",
+          "query": "Get the issue numbered 18 in one repository.",
+          "relevant": [
+            "gh-issue"
+          ],
+          "ranked": [
+            "gh-issue",
+            "gh-list-issues",
+            "gh-create-issue",
+            "gh-get-pr",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q07",
+          "query": "File a bug report with a title and body on a repository.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q08",
+          "query": "Find Python projects on GitHub ordered by stars.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q09",
+          "query": "Query issue text across multiple GitHub repositories.",
+          "relevant": [
+            "gh-search-issues"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-create-issue",
+            "gh-issue",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q10",
+          "query": "Search for matching code using a GitHub REST token.",
+          "relevant": [
+            "gh-search-code"
+          ],
+          "ranked": [
+            "gh-search-code",
+            "meteo-city",
+            "gh-search-issues",
+            "gh-search-repos",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q11",
+          "query": "List open pull requests for a repo by branch.",
+          "relevant": [
+            "gh-list-pr"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-list-pr",
+            "gh-pr-files",
+            "gh-create-issue",
+            "gh-get-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q12",
+          "query": "Read the details for a specific pull request number.",
+          "relevant": [
+            "gh-get-pr"
+          ],
+          "ranked": [
+            "gh-get-pr",
+            "gh-pr-files",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-search-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q13",
+          "query": "Which files changed in a pull request?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-issues",
+            "gh-search-issues",
+            "gh-create-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q14",
+          "query": "List all published releases for a project.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-releases",
+            "gh-latest",
+            "gh-list-issues",
+            "gh-list-pr",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q15",
+          "query": "Get the latest stable GitHub release, skipping prereleases.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "gh-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q16",
+          "query": "Get tomorrow's hourly wind forecast for latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "gh-create-repo",
+            "gh-latest",
+            "gh-user-repos",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q17",
+          "query": "Fetch past weather for a location between two dates.",
+          "relevant": [
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q18",
+          "query": "Convert a postal code into latitude and longitude.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "meteo-forecast",
+            "gh-search-code"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q19",
+          "query": "Find a book when I know part of its title and author.",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q20",
+          "query": "Fetch JSON book metadata for ISBN 9780140328721.",
+          "relevant": [
+            "ol-isbn"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q21",
+          "query": "Find earthquake events above magnitude 5 and return GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q22",
+          "query": "Tell me how many earthquakes matched a regional filter.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "usgs-count",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q23",
+          "query": "Get Pikachu's stats and sprites by name.",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "gh-create-repo",
+            "gh-latest",
+            "gh-user-repos",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q24",
+          "query": "Find the species and conditions for a Pokémon evolution chain.",
+          "relevant": [
+            "poke-evo"
+          ],
+          "ranked": [
+            "poke-evo",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q25",
+          "query": "What services let me look up books by title or ISBN?",
+          "relevant": [
+            "ol-isbn",
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "poke-pokemon",
+            "gh-create-issue",
+            "ol-search",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q26",
+          "query": "What endpoints give weather data for a coordinate, future or past?",
+          "relevant": [
+            "meteo-forecast",
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "poke-pokemon",
+            "gh-create-issue",
+            "gh-list-issues",
+            "gh-list-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q27",
+          "query": "Show the full history of tagged releases, not just the latest.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q28",
+          "query": "Get a repository's description and whether it is public or private.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-issue",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q29",
+          "query": "Open a ticket rather than just reading the existing issues.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-search-issues",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q30",
+          "query": "Return the number of seismic events, not their descriptions.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-pr-files"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q31",
+          "query": "Which Open Library API searches works by who wrote them?",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "gh-create-issue",
+            "meteo-city",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q32",
+          "query": "Look up the best location match for a city name on Open-Meteo.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "ol-isbn",
+            "poke-pokemon",
+            "meteo-forecast",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q33",
+          "query": "Return prerelease-free information about the newest GitHub release.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-list-issues",
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q34",
+          "query": "How can I query the Pokédex for stats and move data?",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "gh-search-repos",
+            "ol-isbn",
+            "ol-search",
+            "usgs-query"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q35",
+          "query": "Where can I fetch a project's pull request file diff summary?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-create-repo",
+            "gh-get-pr",
+            "gh-list-issues",
+            "gh-search-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q36",
+          "query": "Get hourly rain forecasts given latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q37",
+          "query": "List earthquakes in a time window and convert the records to GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-issues",
+            "gh-list-pr",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q38",
+          "query": "Search all GitHub projects that match a language qualifier.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-code",
+            "gh-search-issues",
+            "gh-create-issue",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q39",
+          "query": "Which endpoints let me browse user or organization repositories without a global text search?",
+          "relevant": [
+            "gh-org-repos",
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-search-issues",
+            "gh-search-repos",
+            "gh-org-repos",
+            "gh-user-repos",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q40",
+          "query": "How do I get a digital copy of a signed employment contract?",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q41",
+          "query": "Send a payment and process refunds for a customer.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q42",
+          "query": "Book a train seat to Mysuru.",
+          "relevant": [],
+          "ranked": [
+            "ol-search"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q43",
+          "query": "Get live stock quotes for NSE.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q44",
+          "query": "Delete a GitHub repository through the catalog.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q45",
+          "query": "Show traffic speed on a road in real time.",
+          "relevant": [],
+          "ranked": [
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q46",
+          "query": "Close a specific GitHub issue.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q47",
+          "query": "Get parcel delivery status by tracking number.",
+          "relevant": [],
+          "ranked": [
+            "gh-get-pr",
+            "gh-issue",
+            "gh-pr-files",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q48",
+          "query": "Find real-time weather radar imagery and storm cell velocity.",
+          "relevant": [],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q49",
+          "query": "Purchase a book by its ISBN.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q50",
+          "query": "List employee compensation details for an organization.",
+          "relevant": [],
+          "ranked": [
+            "gh-org-repos",
+            "gh-get-pr",
+            "gh-list-issues",
+            "gh-list-pr",
+            "gh-pr-files"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        }
+      ]
+    },
+    {
+      "mode": "bm25",
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.906,
+      "top1_relevant": 0.8205,
+      "correct_supported_answer": 0.6667,
+      "false_abstentions": 9,
+      "out_of_scope_false_answers": 1,
+      "median_ms": 0.073,
+      "p95_ms": 0.197,
+      "cases": [
+        {
+          "id": "Q01",
+          "query": "Show the metadata and default branch of one GitHub repository.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-issue",
+            "gh-get-pr",
+            "gh-list-issues",
+            "ol-isbn"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q02",
+          "query": "Which public repositories belong to a GitHub account?",
+          "relevant": [
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-create-repo",
+            "gh-org-repos",
+            "gh-search-repos",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q03",
+          "query": "Start a brand-new repository in my own GitHub account.",
+          "relevant": [
+            "gh-create-repo"
+          ],
+          "ranked": [
+            "gh-create-repo",
+            "meteo-history",
+            "gh-org-repos",
+            "gh-search-repos",
+            "gh-user-repos"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q04",
+          "query": "Retrieve every repository owned by a GitHub organization.",
+          "relevant": [
+            "gh-org-repos"
+          ],
+          "ranked": [
+            "gh-org-repos",
+            "gh-user-repos",
+            "poke-evo",
+            "gh-search-repos",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q05",
+          "query": "List open issues with a label for a specific repo.",
+          "relevant": [
+            "gh-list-issues"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-pr-files",
+            "gh-create-issue",
+            "gh-issue",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q06",
+          "query": "Get the issue numbered 18 in one repository.",
+          "relevant": [
+            "gh-issue"
+          ],
+          "ranked": [
+            "gh-issue",
+            "gh-list-issues",
+            "gh-create-issue",
+            "gh-search-issues",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q07",
+          "query": "File a bug report with a title and body on a repository.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-pr-files",
+            "gh-create-repo",
+            "ol-search",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q08",
+          "query": "Find Python projects on GitHub ordered by stars.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-code",
+            "gh-org-repos",
+            "gh-search-repos",
+            "gh-user-repos",
+            "gh-list-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q09",
+          "query": "Query issue text across multiple GitHub repositories.",
+          "relevant": [
+            "gh-search-issues"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-list-issues",
+            "gh-issue",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q10",
+          "query": "Search for matching code using a GitHub REST token.",
+          "relevant": [
+            "gh-search-code"
+          ],
+          "ranked": [
+            "gh-search-code",
+            "meteo-city",
+            "gh-search-repos",
+            "gh-search-issues",
+            "ol-search"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q11",
+          "query": "List open pull requests for a repo by branch.",
+          "relevant": [
+            "gh-list-pr"
+          ],
+          "ranked": [
+            "gh-list-pr",
+            "gh-pr-files",
+            "gh-list-issues",
+            "gh-get-pr",
+            "gh-search-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q12",
+          "query": "Read the details for a specific pull request number.",
+          "relevant": [
+            "gh-get-pr"
+          ],
+          "ranked": [
+            "gh-get-pr",
+            "gh-pr-files",
+            "poke-pokemon",
+            "gh-list-pr",
+            "gh-search-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q13",
+          "query": "Which files changed in a pull request?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q14",
+          "query": "List all published releases for a project.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-releases",
+            "gh-latest",
+            "gh-org-repos",
+            "gh-list-pr",
+            "gh-user-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q15",
+          "query": "Get the latest stable GitHub release, skipping prereleases.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-search-code",
+            "gh-org-repos",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q16",
+          "query": "Get tomorrow's hourly wind forecast for latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "gh-user-repos",
+            "gh-latest",
+            "meteo-city",
+            "gh-create-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q17",
+          "query": "Fetch past weather for a location between two dates.",
+          "relevant": [
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q18",
+          "query": "Convert a postal code into latitude and longitude.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-city",
+            "gh-search-code"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q19",
+          "query": "Find a book when I know part of its title and author.",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "gh-create-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q20",
+          "query": "Fetch JSON book metadata for ISBN 9780140328721.",
+          "relevant": [
+            "ol-isbn"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q21",
+          "query": "Find earthquake events above magnitude 5 and return GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q22",
+          "query": "Tell me how many earthquakes matched a regional filter.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q23",
+          "query": "Get Pikachu's stats and sprites by name.",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "gh-create-repo",
+            "meteo-city",
+            "gh-user-repos",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q24",
+          "query": "Find the species and conditions for a Pokémon evolution chain.",
+          "relevant": [
+            "poke-evo"
+          ],
+          "ranked": [
+            "poke-evo",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q25",
+          "query": "What services let me look up books by title or ISBN?",
+          "relevant": [
+            "ol-isbn",
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "poke-pokemon",
+            "gh-create-issue",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q26",
+          "query": "What endpoints give weather data for a coordinate, future or past?",
+          "relevant": [
+            "meteo-forecast",
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "poke-pokemon",
+            "meteo-city",
+            "ol-isbn"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q27",
+          "query": "Show the full history of tagged releases, not just the latest.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "meteo-history",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q28",
+          "query": "Get a repository's description and whether it is public or private.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-repo",
+            "gh-issue",
+            "gh-latest",
+            "gh-create-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q29",
+          "query": "Open a ticket rather than just reading the existing issues.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-search-issues",
+            "meteo-history"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q30",
+          "query": "Return the number of seismic events, not their descriptions.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "usgs-query",
+            "gh-get-pr",
+            "gh-releases",
+            "gh-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q31",
+          "query": "Which Open Library API searches works by who wrote them?",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "gh-create-issue",
+            "meteo-history",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q32",
+          "query": "Look up the best location match for a city name on Open-Meteo.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "ol-isbn",
+            "poke-pokemon",
+            "meteo-history",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q33",
+          "query": "Return prerelease-free information about the newest GitHub release.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-releases",
+            "gh-latest",
+            "ol-search",
+            "gh-list-issues",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q34",
+          "query": "How can I query the Pokédex for stats and move data?",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "ol-isbn",
+            "usgs-query",
+            "gh-search-repos",
+            "ol-search"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q35",
+          "query": "Where can I fetch a project's pull request file diff summary?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-list-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q36",
+          "query": "Get hourly rain forecasts given latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q37",
+          "query": "List earthquakes in a time window and convert the records to GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-org-repos",
+            "gh-releases",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q38",
+          "query": "Search all GitHub projects that match a language qualifier.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-code",
+            "gh-search-issues",
+            "ol-search",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q39",
+          "query": "Which endpoints let me browse user or organization repositories without a global text search?",
+          "relevant": [
+            "gh-org-repos",
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-org-repos",
+            "gh-search-issues",
+            "gh-user-repos",
+            "gh-search-repos",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q40",
+          "query": "How do I get a digital copy of a signed employment contract?",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q41",
+          "query": "Send a payment and process refunds for a customer.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q42",
+          "query": "Book a train seat to Mysuru.",
+          "relevant": [],
+          "ranked": [
+            "ol-isbn",
+            "ol-search"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q43",
+          "query": "Get live stock quotes for NSE.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q44",
+          "query": "Delete a GitHub repository through the catalog.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q45",
+          "query": "Show traffic speed on a road in real time.",
+          "relevant": [],
+          "ranked": [
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q46",
+          "query": "Close a specific GitHub issue.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q47",
+          "query": "Get parcel delivery status by tracking number.",
+          "relevant": [],
+          "ranked": [
+            "gh-get-pr",
+            "gh-issue",
+            "usgs-count",
+            "gh-pr-files"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q48",
+          "query": "Find real-time weather radar imagery and storm cell velocity.",
+          "relevant": [],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q49",
+          "query": "Purchase a book by its ISBN.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q50",
+          "query": "List employee compensation details for an organization.",
+          "relevant": [],
+          "ranked": [
+            "gh-org-repos",
+            "poke-pokemon",
+            "gh-get-pr",
+            "gh-releases",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        }
+      ]
+    },
+    {
+      "mode": "semantic",
+      "recall_at_5": 0.9872,
+      "mrr_at_5": 0.9145,
+      "top1_relevant": 0.8462,
+      "correct_supported_answer": 0.6667,
+      "false_abstentions": 11,
+      "out_of_scope_false_answers": 1,
+      "median_ms": 15.761,
+      "p95_ms": 20.623,
+      "cases": [
+        {
+          "id": "Q01",
+          "query": "Show the metadata and default branch of one GitHub repository.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-latest",
+            "gh-list-pr",
+            "gh-search-repos",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q02",
+          "query": "Which public repositories belong to a GitHub account?",
+          "relevant": [
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-org-repos",
+            "gh-repo",
+            "gh-create-repo",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q03",
+          "query": "Start a brand-new repository in my own GitHub account.",
+          "relevant": [
+            "gh-create-repo"
+          ],
+          "ranked": [
+            "gh-create-repo",
+            "gh-create-issue",
+            "gh-repo",
+            "gh-issue",
+            "gh-get-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q04",
+          "query": "Retrieve every repository owned by a GitHub organization.",
+          "relevant": [
+            "gh-org-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-repo",
+            "gh-org-repos",
+            "gh-get-pr",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q05",
+          "query": "List open issues with a label for a specific repo.",
+          "relevant": [
+            "gh-list-issues"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-issue",
+            "gh-repo",
+            "gh-list-pr",
+            "gh-search-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q06",
+          "query": "Get the issue numbered 18 in one repository.",
+          "relevant": [
+            "gh-issue"
+          ],
+          "ranked": [
+            "gh-issue",
+            "gh-latest",
+            "gh-list-issues",
+            "gh-get-pr",
+            "gh-releases"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q07",
+          "query": "File a bug report with a title and body on a repository.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-repo",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q08",
+          "query": "Find Python projects on GitHub ordered by stars.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-latest",
+            "gh-list-pr",
+            "gh-org-repos",
+            "gh-search-code"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q09",
+          "query": "Query issue text across multiple GitHub repositories.",
+          "relevant": [
+            "gh-search-issues"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-issue",
+            "gh-releases"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q10",
+          "query": "Search for matching code using a GitHub REST token.",
+          "relevant": [
+            "gh-search-code"
+          ],
+          "ranked": [
+            "gh-search-code",
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-create-repo",
+            "gh-get-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q11",
+          "query": "List open pull requests for a repo by branch.",
+          "relevant": [
+            "gh-list-pr"
+          ],
+          "ranked": [
+            "gh-list-pr",
+            "gh-get-pr",
+            "gh-pr-files",
+            "gh-list-issues",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q12",
+          "query": "Read the details for a specific pull request number.",
+          "relevant": [
+            "gh-get-pr"
+          ],
+          "ranked": [
+            "gh-get-pr",
+            "gh-pr-files",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q13",
+          "query": "Which files changed in a pull request?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q14",
+          "query": "List all published releases for a project.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "ol-search",
+            "gh-search-repos",
+            "gh-org-repos"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q15",
+          "query": "Get the latest stable GitHub release, skipping prereleases.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-list-issues",
+            "gh-list-pr",
+            "gh-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q16",
+          "query": "Get tomorrow's hourly wind forecast for latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "usgs-query",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q17",
+          "query": "Fetch past weather for a location between two dates.",
+          "relevant": [
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "meteo-city",
+            "usgs-query",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q18",
+          "query": "Convert a postal code into latitude and longitude.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "usgs-query",
+            "meteo-forecast",
+            "meteo-history",
+            "ol-isbn"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q19",
+          "query": "Find a book when I know part of its title and author.",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "gh-latest",
+            "usgs-query",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q20",
+          "query": "Fetch JSON book metadata for ISBN 9780140328721.",
+          "relevant": [
+            "ol-isbn"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "gh-latest",
+            "meteo-history",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q21",
+          "query": "Find earthquake events above magnitude 5 and return GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "meteo-city",
+            "meteo-history",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q22",
+          "query": "Tell me how many earthquakes matched a regional filter.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "usgs-query",
+            "meteo-history",
+            "meteo-city",
+            "gh-search-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q23",
+          "query": "Get Pikachu's stats and sprites by name.",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "poke-evo",
+            "gh-get-pr",
+            "gh-user-repos",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q24",
+          "query": "Find the species and conditions for a Pokémon evolution chain.",
+          "relevant": [
+            "poke-evo"
+          ],
+          "ranked": [
+            "poke-evo",
+            "poke-pokemon",
+            "ol-search",
+            "gh-list-pr",
+            "usgs-query"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q25",
+          "query": "What services let me look up books by title or ISBN?",
+          "relevant": [
+            "ol-isbn",
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "gh-latest",
+            "meteo-city",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q26",
+          "query": "What endpoints give weather data for a coordinate, future or past?",
+          "relevant": [
+            "meteo-forecast",
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "meteo-city",
+            "usgs-query",
+            "usgs-count"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q27",
+          "query": "Show the full history of tagged releases, not just the latest.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "ol-search",
+            "gh-list-issues",
+            "gh-user-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q28",
+          "query": "Get a repository's description and whether it is public or private.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-issue",
+            "gh-latest",
+            "gh-search-repos",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q29",
+          "query": "Open a ticket rather than just reading the existing issues.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-issue",
+            "gh-create-issue",
+            "gh-list-issues",
+            "gh-search-issues",
+            "meteo-history"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q30",
+          "query": "Return the number of seismic events, not their descriptions.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "usgs-query",
+            "meteo-history",
+            "gh-search-repos",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q31",
+          "query": "Which Open Library API searches works by who wrote them?",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "gh-search-repos",
+            "ol-isbn",
+            "gh-search-code",
+            "gh-user-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q32",
+          "query": "Look up the best location match for a city name on Open-Meteo.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "meteo-history",
+            "meteo-forecast",
+            "usgs-query",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q33",
+          "query": "Return prerelease-free information about the newest GitHub release.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-list-pr",
+            "gh-list-issues",
+            "gh-user-repos"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q34",
+          "query": "How can I query the Pokédex for stats and move data?",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "poke-evo",
+            "usgs-query",
+            "usgs-count",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q35",
+          "query": "Where can I fetch a project's pull request file diff summary?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-latest",
+            "gh-search-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q36",
+          "query": "Get hourly rain forecasts given latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "usgs-query",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q37",
+          "query": "List earthquakes in a time window and convert the records to GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "meteo-history",
+            "meteo-city",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q38",
+          "query": "Search all GitHub projects that match a language qualifier.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-search-code",
+            "gh-repo",
+            "gh-list-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q39",
+          "query": "Which endpoints let me browse user or organization repositories without a global text search?",
+          "relevant": [
+            "gh-org-repos",
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-org-repos",
+            "gh-search-code",
+            "gh-repo",
+            "gh-search-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q40",
+          "query": "How do I get a digital copy of a signed employment contract?",
+          "relevant": [],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "meteo-city",
+            "meteo-history",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q41",
+          "query": "Send a payment and process refunds for a customer.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "meteo-city",
+            "gh-list-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q42",
+          "query": "Book a train seat to Mysuru.",
+          "relevant": [],
+          "ranked": [
+            "meteo-city",
+            "poke-pokemon",
+            "meteo-history",
+            "poke-evo",
+            "ol-isbn"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q43",
+          "query": "Get live stock quotes for NSE.",
+          "relevant": [],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "gh-latest",
+            "ol-search",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q44",
+          "query": "Delete a GitHub repository through the catalog.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q45",
+          "query": "Show traffic speed on a road in real time.",
+          "relevant": [],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "poke-pokemon",
+            "usgs-query"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q46",
+          "query": "Close a specific GitHub issue.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q47",
+          "query": "Get parcel delivery status by tracking number.",
+          "relevant": [],
+          "ranked": [
+            "meteo-city",
+            "usgs-count",
+            "gh-get-pr",
+            "meteo-history",
+            "meteo-forecast"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q48",
+          "query": "Find real-time weather radar imagery and storm cell velocity.",
+          "relevant": [],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "usgs-query",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q49",
+          "query": "Purchase a book by its ISBN.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-repo",
+            "gh-create-issue"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q50",
+          "query": "List employee compensation details for an organization.",
+          "relevant": [],
+          "ranked": [
+            "gh-org-repos",
+            "gh-user-repos",
+            "gh-repo",
+            "gh-get-pr",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9444,
+      "top1_relevant": 0.8974,
+      "correct_supported_answer": 0.6667,
+      "false_abstentions": 10,
+      "out_of_scope_false_answers": 1,
+      "median_ms": 17.938,
+      "p95_ms": 23.298,
+      "cases": [
+        {
+          "id": "Q01",
+          "query": "Show the metadata and default branch of one GitHub repository.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-get-pr",
+            "gh-issue",
+            "gh-search-repos",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q02",
+          "query": "Which public repositories belong to a GitHub account?",
+          "relevant": [
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-org-repos",
+            "gh-create-repo",
+            "gh-repo",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q03",
+          "query": "Start a brand-new repository in my own GitHub account.",
+          "relevant": [
+            "gh-create-repo"
+          ],
+          "ranked": [
+            "gh-create-repo",
+            "gh-repo",
+            "gh-user-repos",
+            "gh-create-issue",
+            "gh-org-repos"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q04",
+          "query": "Retrieve every repository owned by a GitHub organization.",
+          "relevant": [
+            "gh-org-repos"
+          ],
+          "ranked": [
+            "gh-user-repos",
+            "gh-org-repos",
+            "gh-repo",
+            "gh-search-repos",
+            "gh-get-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q05",
+          "query": "List open issues with a label for a specific repo.",
+          "relevant": [
+            "gh-list-issues"
+          ],
+          "ranked": [
+            "gh-list-issues",
+            "gh-issue",
+            "gh-create-issue",
+            "gh-list-pr",
+            "gh-org-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q06",
+          "query": "Get the issue numbered 18 in one repository.",
+          "relevant": [
+            "gh-issue"
+          ],
+          "ranked": [
+            "gh-issue",
+            "gh-list-issues",
+            "gh-get-pr",
+            "gh-create-issue",
+            "gh-search-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q07",
+          "query": "File a bug report with a title and body on a repository.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-repo",
+            "gh-list-issues",
+            "gh-pr-files",
+            "gh-create-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q08",
+          "query": "Find Python projects on GitHub ordered by stars.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-code",
+            "gh-org-repos",
+            "gh-latest",
+            "gh-user-repos"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q09",
+          "query": "Query issue text across multiple GitHub repositories.",
+          "relevant": [
+            "gh-search-issues"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-list-issues",
+            "gh-search-issues",
+            "gh-issue",
+            "gh-user-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q10",
+          "query": "Search for matching code using a GitHub REST token.",
+          "relevant": [
+            "gh-search-code"
+          ],
+          "ranked": [
+            "gh-search-code",
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-get-pr",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q11",
+          "query": "List open pull requests for a repo by branch.",
+          "relevant": [
+            "gh-list-pr"
+          ],
+          "ranked": [
+            "gh-list-pr",
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-issues",
+            "gh-repo"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q12",
+          "query": "Read the details for a specific pull request number.",
+          "relevant": [
+            "gh-get-pr"
+          ],
+          "ranked": [
+            "gh-get-pr",
+            "gh-pr-files",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-issue"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q13",
+          "query": "Which files changed in a pull request?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q14",
+          "query": "List all published releases for a project.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-org-repos",
+            "gh-list-pr",
+            "gh-list-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q15",
+          "query": "Get the latest stable GitHub release, skipping prereleases.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-list-issues",
+            "gh-search-repos",
+            "gh-list-pr"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q16",
+          "query": "Get tomorrow's hourly wind forecast for latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-city",
+            "gh-latest",
+            "gh-user-repos",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q17",
+          "query": "Fetch past weather for a location between two dates.",
+          "relevant": [
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "usgs-query",
+            "meteo-city",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q18",
+          "query": "Convert a postal code into latitude and longitude.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "meteo-forecast",
+            "gh-search-code",
+            "usgs-query",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q19",
+          "query": "Find a book when I know part of its title and author.",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "gh-create-issue",
+            "gh-latest",
+            "usgs-query"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q20",
+          "query": "Fetch JSON book metadata for ISBN 9780140328721.",
+          "relevant": [
+            "ol-isbn"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "gh-repo",
+            "gh-latest",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q21",
+          "query": "Find earthquake events above magnitude 5 and return GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-issues",
+            "meteo-city",
+            "meteo-history"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q22",
+          "query": "Tell me how many earthquakes matched a regional filter.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "usgs-query",
+            "gh-list-issues",
+            "meteo-history",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q23",
+          "query": "Get Pikachu's stats and sprites by name.",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "gh-user-repos",
+            "gh-latest",
+            "gh-create-repo",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q24",
+          "query": "Find the species and conditions for a Pokémon evolution chain.",
+          "relevant": [
+            "poke-evo"
+          ],
+          "ranked": [
+            "poke-evo",
+            "poke-pokemon",
+            "ol-search",
+            "gh-list-pr",
+            "usgs-query"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q25",
+          "query": "What services let me look up books by title or ISBN?",
+          "relevant": [
+            "ol-isbn",
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-isbn",
+            "ol-search",
+            "meteo-city",
+            "poke-pokemon",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q26",
+          "query": "What endpoints give weather data for a coordinate, future or past?",
+          "relevant": [
+            "meteo-forecast",
+            "meteo-history"
+          ],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "meteo-city",
+            "usgs-query",
+            "poke-pokemon"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q27",
+          "query": "Show the full history of tagged releases, not just the latest.",
+          "relevant": [
+            "gh-releases"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "meteo-history",
+            "meteo-city",
+            "ol-search"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q28",
+          "query": "Get a repository's description and whether it is public or private.",
+          "relevant": [
+            "gh-repo"
+          ],
+          "ranked": [
+            "gh-repo",
+            "gh-issue",
+            "gh-latest",
+            "gh-user-repos",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q29",
+          "query": "Open a ticket rather than just reading the existing issues.",
+          "relevant": [
+            "gh-create-issue"
+          ],
+          "ranked": [
+            "gh-create-issue",
+            "gh-issue",
+            "gh-list-issues",
+            "gh-search-issues",
+            "meteo-history"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q30",
+          "query": "Return the number of seismic events, not their descriptions.",
+          "relevant": [
+            "usgs-count"
+          ],
+          "ranked": [
+            "usgs-count",
+            "usgs-query",
+            "gh-get-pr",
+            "gh-releases",
+            "meteo-city"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q31",
+          "query": "Which Open Library API searches works by who wrote them?",
+          "relevant": [
+            "ol-search"
+          ],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "meteo-history",
+            "meteo-city",
+            "meteo-forecast"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q32",
+          "query": "Look up the best location match for a city name on Open-Meteo.",
+          "relevant": [
+            "meteo-city"
+          ],
+          "ranked": [
+            "meteo-city",
+            "meteo-history",
+            "meteo-forecast",
+            "poke-pokemon",
+            "usgs-query"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q33",
+          "query": "Return prerelease-free information about the newest GitHub release.",
+          "relevant": [
+            "gh-latest"
+          ],
+          "ranked": [
+            "gh-latest",
+            "gh-releases",
+            "gh-list-issues",
+            "gh-user-repos",
+            "gh-list-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q34",
+          "query": "How can I query the Pokédex for stats and move data?",
+          "relevant": [
+            "poke-pokemon"
+          ],
+          "ranked": [
+            "poke-pokemon",
+            "usgs-query",
+            "ol-isbn",
+            "ol-search",
+            "gh-search-repos"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q35",
+          "query": "Where can I fetch a project's pull request file diff summary?",
+          "relevant": [
+            "gh-pr-files"
+          ],
+          "ranked": [
+            "gh-pr-files",
+            "gh-get-pr",
+            "gh-list-pr",
+            "gh-search-issues",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q36",
+          "query": "Get hourly rain forecasts given latitude and longitude.",
+          "relevant": [
+            "meteo-forecast"
+          ],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "usgs-query",
+            "gh-latest"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q37",
+          "query": "List earthquakes in a time window and convert the records to GeoJSON.",
+          "relevant": [
+            "usgs-query"
+          ],
+          "ranked": [
+            "usgs-query",
+            "usgs-count",
+            "gh-list-pr",
+            "gh-org-repos",
+            "gh-list-issues"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q38",
+          "query": "Search all GitHub projects that match a language qualifier.",
+          "relevant": [
+            "gh-search-repos"
+          ],
+          "ranked": [
+            "gh-search-repos",
+            "gh-search-code",
+            "gh-search-issues",
+            "gh-repo",
+            "gh-list-issues"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q39",
+          "query": "Which endpoints let me browse user or organization repositories without a global text search?",
+          "relevant": [
+            "gh-org-repos",
+            "gh-user-repos"
+          ],
+          "ranked": [
+            "gh-org-repos",
+            "gh-search-repos",
+            "gh-search-issues",
+            "gh-user-repos",
+            "gh-search-code"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": true
+        },
+        {
+          "id": "Q40",
+          "query": "How do I get a digital copy of a signed employment contract?",
+          "relevant": [],
+          "ranked": [
+            "ol-search",
+            "ol-isbn",
+            "meteo-city",
+            "meteo-history",
+            "gh-latest"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q41",
+          "query": "Send a payment and process refunds for a customer.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo",
+            "gh-get-pr",
+            "meteo-city",
+            "gh-list-pr"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q42",
+          "query": "Book a train seat to Mysuru.",
+          "relevant": [],
+          "ranked": [
+            "ol-isbn",
+            "meteo-city",
+            "ol-search",
+            "poke-pokemon",
+            "meteo-history"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q43",
+          "query": "Get live stock quotes for NSE.",
+          "relevant": [],
+          "ranked": [
+            "meteo-history",
+            "meteo-forecast",
+            "gh-latest",
+            "ol-search",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q44",
+          "query": "Delete a GitHub repository through the catalog.",
+          "relevant": [],
+          "ranked": [],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q45",
+          "query": "Show traffic speed on a road in real time.",
+          "relevant": [],
+          "ranked": [
+            "usgs-query",
+            "meteo-forecast",
+            "meteo-history",
+            "meteo-city",
+            "poke-pokemon"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q46",
+          "query": "Close a specific GitHub issue.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-issue",
+            "gh-create-repo"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q47",
+          "query": "Get parcel delivery status by tracking number.",
+          "relevant": [],
+          "ranked": [
+            "gh-get-pr",
+            "usgs-count",
+            "gh-issue",
+            "gh-pr-files",
+            "meteo-city"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q48",
+          "query": "Find real-time weather radar imagery and storm cell velocity.",
+          "relevant": [],
+          "ranked": [
+            "meteo-forecast",
+            "meteo-history",
+            "usgs-query",
+            "meteo-city",
+            "usgs-count"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q49",
+          "query": "Purchase a book by its ISBN.",
+          "relevant": [],
+          "ranked": [
+            "gh-create-repo",
+            "gh-create-issue"
+          ],
+          "will_answer": false,
+          "top1_is_relevant": false
+        },
+        {
+          "id": "Q50",
+          "query": "List employee compensation details for an organization.",
+          "relevant": [],
+          "ranked": [
+            "gh-org-repos",
+            "gh-get-pr",
+            "gh-user-repos",
+            "gh-list-pr",
+            "gh-releases"
+          ],
+          "will_answer": true,
+          "top1_is_relevant": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "metrics": {
+    "answerable": 8,
+    "out_of_scope": 4,
+    "top1_correct": 7,
+    "top3_contains_match": 7,
+    "out_of_scope_with_candidates": 0
+  },
+  "catalog_sha256": "16f57eaaf0429eaf96b6f4b062eef7ee3aeca9926343d4d70ecb62f2dca4db54",
+  "questions_sha256": "07c5149836b333121171dbfdb3b36708bda517f6a15e78db95d40bd05b401aa4",
+  "outcomes": [
+    {
+      "id": "A01",
+      "query": "How do I identify which files a GitHub PR changed?",
+      "expected": [
+        "ghspec-pulls-list-files"
+      ],
+      "top3": [
+        "ghspec-pulls-list-files",
+        "ghspec-issues-list-for-repo"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A02",
+      "query": "Retrieve the tags for a GitHub repository",
+      "expected": [
+        "ghspec-repos-list-tags"
+      ],
+      "top3": [
+        "ghspec-repos-list-tags",
+        "ghspec-repos-list-releases"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A03",
+      "query": "Show contributors to a specific GitHub repository",
+      "expected": [
+        "ghspec-repos-list-contributors"
+      ],
+      "top3": [
+        "ghspec-repos-list-contributors"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A04",
+      "query": "Find a repository's most recent full release",
+      "expected": [
+        "ghspec-repos-get-latest-release"
+      ],
+      "top3": [
+        "ghspec-repos-get-latest-release"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A05",
+      "query": "Show weather station measurements from previous observations",
+      "expected": [
+        "nws-station-observation-list"
+      ],
+      "top3": [
+        "nws-station-observation-list",
+        "nws-station-observation-latest"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A06",
+      "query": "Supply a postal code to find a city and its coordinates",
+      "expected": [
+        "meteo-city"
+      ],
+      "top3": [
+        "meteo-city"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A07",
+      "query": "How many active alerts are there in the US right now?",
+      "expected": [
+        "nws-alerts-active-count"
+      ],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "A08",
+      "query": "Get a weather forecast with hourly temperature for coordinates",
+      "expected": [
+        "meteo-forecast"
+      ],
+      "top3": [
+        "meteo-forecast",
+        "nws-gridpoint-forecast-hourly",
+        "nws-point"
+      ],
+      "top1_correct": true,
+      "top3_contains_match": true
+    },
+    {
+      "id": "A09",
+      "query": "Transfer a payment to a vendor from my GitHub repository",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "A10",
+      "query": "Check train delays in Bengaluru",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "A11",
+      "query": "Buy a book using my credit card",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    },
+    {
+      "id": "A12",
+      "query": "Get a workout plan for marathon training",
+      "expected": [],
+      "top3": [],
+      "top1_correct": false,
+      "top3_contains_match": false
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Lens · Integration Workbench</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/workbench.css">
+<script defer src="/static/workbench.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell nav"><a class="brand" href="/"><span class="mark" aria-hidden="true">◈</span> API Lens</a><span class="nav-links"><a href="/">Compare API providers</a><a href="/endpoint-search">Endpoint search</a><a href="#compare-title">Compare snapshots</a><a href="/docs">API reference ↗</a></span></div></header>
+<main class="shell">
+<section class="hero compact">
+  <div class="eyebrow">DEVELOPER TOOLS / V4</div>
+  <h1>Integration <em>Workbench.</em></h1>
+  <p>Find a real API operation, inspect what it needs, then draft a request you can review locally. API Lens never sends it.</p>
+</section>
+<section class="panel" aria-labelledby="flow-title">
+  <h2 id="flow-title">Start from a task</h2>
+  <div id="flows" class="flow-grid"><p class="muted">Loading guided workflows…</p></div>
+  <div id="flow-detail" class="flow-detail" aria-live="polite" hidden></div>
+</section>
+<div class="workbench-grid">
+  <section class="panel" aria-labelledby="operations-title">
+    <h2 id="operations-title">Find an operation</h2>
+    <form id="lookup">
+      <label for="operation-query">Task, operation ID, or path</label>
+      <div class="query-row">
+        <input id="operation-query" placeholder="files changed in a pull request" maxlength="300">
+        <button class="primary" type="submit">Search</button>
+      </div>
+      <div class="filters">
+        <label for="operation-service">Provider<select id="operation-service"><option value="">All providers</option></select></label>
+        <label for="operation-method">Method<select id="operation-method"><option value="">Any</option><option>GET</option><option>POST</option><option>HEAD</option></select></label>
+        <label for="operation-auth">Documented auth<select id="operation-auth"><option value="">Any</option><option>None</option><option>Conditional</option><option>Required</option><option>Unknown</option></select></label>
+      </div>
+      <label class="inline"><input id="operation-deprecated" type="checkbox"> Include deprecated operations</label>
+    </form>
+    <p id="operation-count" aria-live="polite" class="muted"></p>
+    <div id="operations" class="op-list"></div>
+  </section>
+  <section class="panel" aria-labelledby="contract-title">
+    <h2 id="contract-title">Inspect and draft</h2>
+    <div id="operation-detail"><p class="muted">Select an operation or open a workflow step.</p></div>
+    <div id="draft-result" aria-live="polite"></div>
+  </section>
+</div>
+<section class="panel compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Compare API snapshots</h2>
+  <p>See whether provider changes affect the requests you draft. Try a fictional example or choose two API Lens contract JSON exports. No files leave this local app.</p>
+  <button id="demo-diff" type="button">Compare fictional examples</button>
+  <form id="compare-snapshots">
+    <div class="filters">
+      <label>Before <input id="snapshot-before" type="file" accept=".json,application/json"></label>
+      <label>After <input id="snapshot-after" type="file" accept=".json,application/json"></label>
+    </div>
+    <button type="submit" class="primary">Compare my snapshots</button>
+  </form>
+  <div id="comparison" aria-live="polite"></div>
+</section>
+</main>
+<footer class="shell">Publisher snapshots and reviewed documentation · No credentials · No live execution</footer>
+</body>
+</html>

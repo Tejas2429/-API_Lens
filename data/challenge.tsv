@@ -1,0 +1,29 @@
+id	query	relevant
+C01	How can I list repos publicly owned by a particular developer?	gh-user-repos
+C02	Retrieve a new repository's default branch and visibility.	gh-repo
+C03	Which endpoint submits a new GitHub issue for a project?	gh-create-issue
+C04	Get the status of pull request number 82.	gh-get-pr
+C05	Show the filenames touched by a PR.	gh-pr-files
+C06	Find repositories related to static analysis in GitHub search.	gh-search-repos
+C07	Find the latest published release; ignore previews and drafts.	gh-latest
+C08	Browse the releases published for a GitHub project.	gh-releases
+C09	Look up the latitude of a town by its postal code.	meteo-city
+C10	Get projected rainfall and wind for the next day at a location.	meteo-forecast
+C11	Get archived temperature for a range of dates last spring.	meteo-history
+C12	Search books using the novelist's name.	ol-search
+C13	I have an ISBN and want the metadata.	ol-isbn
+C14	Find earthquake events near a location, including magnitudes.	usgs-query
+C15	Count tremors in a date window, without downloading earthquake event data.	usgs-count
+C16	What are Bulbasaur's elemental types and available moves?	poke-pokemon
+C17	Which species does an evolution chain lead to?	poke-evo
+C18	Rename a GitHub repository and keep its history.	-
+C19	Pay for an Open Library book using a card.	-
+C20	Fetch air quality data from Open-Meteo, specifically carbon monoxide.	-
+C21	Turn a pair of geographic coordinates into a street address.	-
+C22	Display the weather forecast and guarantee whether my flight will be cancelled.	-
+C23	Get GitHub users' phone numbers and email addresses.	-
+C24	List nutrition facts for a recipe by ISBN.	-
+C25	Find lottery ticket prices for New York City.	-
+C26	How do I add a comment to an existing GitHub issue?	-
+C27	Schedule an appointment at a public library.	-
+C28	Stream live satellite imagery of cloud cover.	-

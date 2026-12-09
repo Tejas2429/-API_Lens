@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Lens · API Discovery Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/providers.css">
+<script src="/static/providers.js" defer></script>
+</head>
+<body class="lens">
+<a class="skip" href="#main">Skip to API search</a>
+<header class="lens-top"><div class="shell nav">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">◈</span> API Lens</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="#explore">Explore</a><a href="/endpoint-search">Endpoint search</a><a href="/workbench">Workbench ↗</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section class="lens-hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="signal" aria-hidden="true"></span> API DISCOVERY LAB · V6</p>
+    <h1>Find the right API.<br><em>Know what’s free.</em></h1>
+    <p>Describe what you’re building. Filter by real access terms, see how the options rank, and start with a documented request.</p>
+  </div>
+  <aside class="hero-meta glass" aria-label="Catalog overview">
+    <span class="eyebrow">LOCAL CATALOG</span>
+    <div><strong id="category-count">—</strong><span>API categories</span></div>
+    <div><strong id="provider-count">—</strong><span>provider entries</span></div>
+    <p>Official plan and documentation links on every entry.</p>
+  </aside>
+</section>
+<section class="glass search-panel" aria-labelledby="start">
+  <h2 id="start">What do you need an API for?</h2>
+  <form id="recommend">
+    <label for="need">Describe your task</label>
+    <div class="query-row"><input id="need" maxlength="300" placeholder="I need free weather in Bengaluru"><button class="primary" type="submit">Find APIs →</button></div>
+    <div class="refine">
+      <label>Category<select id="category"><option value="auto">Detect from task</option></select></label>
+      <label>Access type<select id="access"><option value="any">Any access type</option><option value="production">Hosted production access</option><option value="public">Public API</option><option value="free_tier">Free hosted tier</option><option value="sandbox">Sandbox only</option><option value="self_hosted">Self-hosted</option></select></label>
+      <label>Ranking method<select id="ranking"><option value="report" selected>Report blend</option><option value="saw">SAW · weighted sum</option><option value="topsis">TOPSIS · ideal fit</option></select></label>
+    </div>
+    <div class="toggles">
+      <label class="check"><input id="no-key" type="checkbox"> No API key</label>
+      <label class="check"><input id="commercial" type="checkbox"> Commercial use</label>
+      <label class="check"><input id="no-billing" type="checkbox"> No billing setup</label>
+    </div>
+    <details class="lens-details">
+      <summary>Ranking weights</summary>
+      <p class="muted">Set the relative importance of each decision factor. Report blend uses 60% document similarity, 30% query matching, and 10% decision rank. Scores help you compare within these results; they’re not guarantees.</p>
+      <div id="ranking-weights"></div>
+      <button type="button" id="reset-weights" class="quiet">Reset weights</button>
+    </details>
+  </form>
+  <div class="quick" aria-label="Example searches">
+    <span>TRY</span>
+    <button type="button" data-q="I need free weather in Bengaluru">Weather</button>
+    <button type="button" data-category="maps">Maps</button>
+    <button type="button" data-category="upi">UPI</button>
+    <button type="button" data-category="flights">Flights</button>
+    <button type="button" data-category="webhooks">Webhooks</button>
+  </div>
+</section>
+<section id="explore" class="glass" aria-labelledby="explore-title">
+  <div class="section-intro"><div><p class="eyebrow">DISCOVER</p><h2 id="explore-title">Browse API categories</h2></div><label class="category-query">Filter categories<input id="category-query" type="search" placeholder="e.g. maps, travel, webhooks"></label></div>
+  <div id="category-tiles"></div>
+  <p id="category-status" class="muted" aria-live="polite">Loading local categories…</p>
+</section>
+<section id="providers-results" aria-labelledby="results-title">
+  <div class="section-intro"><div><p class="eyebrow">COMPARE</p><h2 id="results-title">Compare API providers</h2></div><span id="method-pill" class="badge" hidden></span></div>
+  <p id="provider-status" class="muted" aria-live="polite">Search by task or pick a category to see ranked options.</p>
+  <div id="provider-cards"></div>
+  <section class="glass compare-panel" id="compare-panel" hidden aria-labelledby="compare-title">
+    <div class="section-intro"><div><p class="eyebrow">SHORTLIST</p><h2 id="compare-title" tabindex="-1">Side-by-side comparison</h2></div><button type="button" id="clear-compare" class="quiet">Clear selection</button></div>
+    <p id="compare-status" class="muted" aria-live="polite"></p><div id="compare-table"></div>
+  </section>
+</section>
+<section class="glass guide-panel" id="beginner-guide" aria-labelledby="guide-heading" hidden>
+  <p class="eyebrow">FIRST REQUEST</p><h2 id="guide-heading" tabindex="-1">Beginner guide</h2>
+  <div id="guide-body"></div>
+</section>
+</main>
+<footer class="shell lens-footer">Source-linked catalog checked at the dates shown. Test environments are not free production access. API Lens does not send drafted requests.</footer>
+</body>
+</html>
