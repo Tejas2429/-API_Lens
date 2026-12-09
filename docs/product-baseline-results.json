@@ -1,0 +1,597 @@
+{
+  "cases_sha256": "e52a9854119d975c1f64e5bd227afacb1578b9aac377974cc60c8964bcf47317",
+  "after": {
+    "version": "6.1.0",
+    "catalog": {
+      "categories": 50,
+      "listings": 68
+    },
+    "cases": [
+      {
+        "id": "R01",
+        "flow": "Recommend",
+        "query": "I need free weather in Bengaluru",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "open-meteo",
+            "openweather"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R02",
+        "flow": "Recommend",
+        "query": "Weather forecast in Chennai tomorrow",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "open-meteo"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R03",
+        "flow": "Recommend",
+        "query": "Compare two APIs for map tiles",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "maps",
+          "ids": [
+            "osm-standard-tiles",
+            "maptiler-cloud"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R04",
+        "flow": "Recommend",
+        "query": "Flight tracking and flight status",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "flights",
+          "ids": [
+            "aviationstack-flights"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R05",
+        "flow": "Recommend",
+        "query": "Find books by ISBN",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "books",
+          "ids": [
+            "google-books",
+            "open-library"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R06",
+        "flow": "Recommend",
+        "query": "USD to INR exchange rate without an API key",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "currency",
+          "ids": [
+            "frankfurter",
+            "exchangerate"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A01",
+        "flow": "Access and cost",
+        "query": "Free UPI API",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "upi",
+          "ids": [
+            "razorpay-upi-test",
+            "cashfree-upi-test"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A02",
+        "flow": "Access and cost",
+        "query": "Free UPI API",
+        "passed": true,
+        "actual": {
+          "status": "no_match",
+          "category": "upi",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "A03",
+        "flow": "Access and cost",
+        "query": "Need a free live UPI API",
+        "passed": true,
+        "actual": {
+          "status": "no_match",
+          "category": "upi",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "A04",
+        "flow": "Access and cost",
+        "query": "Free weather in Bengaluru with no sign up",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "open-meteo"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A05",
+        "flow": "Access and cost",
+        "query": "Weather in Bengaluru and I don't have an API key",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "open-meteo"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A06",
+        "flow": "Access and cost",
+        "query": "Weather for a commercial app",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "openweather"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A07",
+        "flow": "Access and cost",
+        "query": "Translate Kannada to English with no billing",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "translation",
+          "ids": [
+            "mymemory"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A08",
+        "flow": "Access and cost",
+        "query": "Live flight fares for production",
+        "passed": true,
+        "actual": {
+          "status": "no_match",
+          "category": "flights",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U01",
+        "flow": "Ambiguity and scope",
+        "query": "Travel API",
+        "passed": true,
+        "actual": {
+          "status": "choose_category",
+          "category": null,
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U02",
+        "flow": "Ambiguity and scope",
+        "query": "weather and book metadata",
+        "passed": true,
+        "actual": {
+          "status": "choose_category",
+          "category": null,
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U03",
+        "flow": "Ambiguity and scope",
+        "query": "Stock news sentiment analysis model",
+        "passed": true,
+        "actual": {
+          "status": "unsupported",
+          "category": "news",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U04",
+        "flow": "Ambiguity and scope",
+        "query": "live currency exchange rates for intraday trading",
+        "passed": true,
+        "actual": {
+          "status": "unsupported",
+          "category": "currency",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U05",
+        "flow": "Ambiguity and scope",
+        "query": "Weather radar and past weather",
+        "passed": true,
+        "actual": {
+          "status": "unsupported",
+          "category": "weather",
+          "ids": []
+        },
+        "failures": []
+      }
+    ],
+    "summary": {
+      "passed": 19,
+      "total": 19,
+      "groups": {
+        "Recommend": {
+          "passed": 6,
+          "total": 6
+        },
+        "Access and cost": {
+          "passed": 8,
+          "total": 8
+        },
+        "Ambiguity and scope": {
+          "passed": 5,
+          "total": 5
+        }
+      }
+    }
+  },
+  "before": {
+    "version": "6.0.0",
+    "catalog": {
+      "categories": 50,
+      "listings": 68
+    },
+    "cases": [
+      {
+        "id": "R01",
+        "flow": "Recommend",
+        "query": "I need free weather in Bengaluru",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "open-meteo",
+            "openweather"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R02",
+        "flow": "Recommend",
+        "query": "Weather forecast in Chennai tomorrow",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "open-meteo"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R03",
+        "flow": "Recommend",
+        "query": "Compare two APIs for map tiles",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "maps",
+          "ids": [
+            "osm-standard-tiles",
+            "maptiler-cloud"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R04",
+        "flow": "Recommend",
+        "query": "Flight tracking and flight status",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "flights",
+          "ids": [
+            "aviationstack-flights"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R05",
+        "flow": "Recommend",
+        "query": "Find books by ISBN",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "books",
+          "ids": [
+            "google-books",
+            "open-library"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "R06",
+        "flow": "Recommend",
+        "query": "USD to INR exchange rate without an API key",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "currency",
+          "ids": [
+            "frankfurter",
+            "exchangerate"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A01",
+        "flow": "Access and cost",
+        "query": "Free UPI API",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "upi",
+          "ids": [
+            "razorpay-upi-test",
+            "cashfree-upi-test"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A02",
+        "flow": "Access and cost",
+        "query": "Free UPI API",
+        "passed": true,
+        "actual": {
+          "status": "no_match",
+          "category": "upi",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "A03",
+        "flow": "Access and cost",
+        "query": "Need a free live UPI API",
+        "passed": false,
+        "actual": {
+          "status": "matched",
+          "category": "upi",
+          "ids": [
+            "cashfree-upi-test",
+            "razorpay-upi-test"
+          ]
+        },
+        "failures": [
+          "status: expected no_match, got matched",
+          "exactly 0 expected, got 2"
+        ]
+      },
+      {
+        "id": "A04",
+        "flow": "Access and cost",
+        "query": "Free weather in Bengaluru with no sign up",
+        "passed": false,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "open-meteo",
+            "openweather"
+          ]
+        },
+        "failures": [
+          "first: expected open-meteo, got ['weatherapi']",
+          "exactly 1 expected, got 3",
+          "unexpected auth"
+        ]
+      },
+      {
+        "id": "A05",
+        "flow": "Access and cost",
+        "query": "Weather in Bengaluru and I don't have an API key",
+        "passed": false,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "openweather",
+            "open-meteo"
+          ]
+        },
+        "failures": [
+          "first: expected open-meteo, got ['weatherapi']",
+          "exactly 1 expected, got 3",
+          "unexpected auth"
+        ]
+      },
+      {
+        "id": "A06",
+        "flow": "Access and cost",
+        "query": "Weather for a commercial app",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "weather",
+          "ids": [
+            "weatherapi",
+            "openweather"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A07",
+        "flow": "Access and cost",
+        "query": "Translate Kannada to English with no billing",
+        "passed": true,
+        "actual": {
+          "status": "matched",
+          "category": "translation",
+          "ids": [
+            "mymemory"
+          ]
+        },
+        "failures": []
+      },
+      {
+        "id": "A08",
+        "flow": "Access and cost",
+        "query": "Live flight fares for production",
+        "passed": true,
+        "actual": {
+          "status": "no_match",
+          "category": "flights",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U01",
+        "flow": "Ambiguity and scope",
+        "query": "Travel API",
+        "passed": true,
+        "actual": {
+          "status": "choose_category",
+          "category": null,
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U02",
+        "flow": "Ambiguity and scope",
+        "query": "weather and book metadata",
+        "passed": true,
+        "actual": {
+          "status": "choose_category",
+          "category": null,
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U03",
+        "flow": "Ambiguity and scope",
+        "query": "Stock news sentiment analysis model",
+        "passed": false,
+        "actual": {
+          "status": "matched",
+          "category": "news",
+          "ids": [
+            "gdelt-doc",
+            "hacker-news"
+          ]
+        },
+        "failures": [
+          "status: expected unsupported, got matched",
+          "exactly 0 expected, got 2"
+        ]
+      },
+      {
+        "id": "U04",
+        "flow": "Ambiguity and scope",
+        "query": "live currency exchange rates for intraday trading",
+        "passed": true,
+        "actual": {
+          "status": "unsupported",
+          "category": "currency",
+          "ids": []
+        },
+        "failures": []
+      },
+      {
+        "id": "U05",
+        "flow": "Ambiguity and scope",
+        "query": "Weather radar and past weather",
+        "passed": true,
+        "actual": {
+          "status": "unsupported",
+          "category": "weather",
+          "ids": []
+        },
+        "failures": []
+      }
+    ],
+    "summary": {
+      "passed": 15,
+      "total": 19,
+      "groups": {
+        "Recommend": {
+          "passed": 6,
+          "total": 6
+        },
+        "Access and cost": {
+          "passed": 5,
+          "total": 8
+        },
+        "Ambiguity and scope": {
+          "passed": 4,
+          "total": 5
+        }
+      }
+    }
+  }
+}

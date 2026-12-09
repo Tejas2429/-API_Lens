@@ -35,6 +35,91 @@ const factors={task:"Task fit",friction:"Setup ease",cost:"Cost / access",rights
 const blendFactors={document_similarity:"Document similarity · 60%",query_match:"Query matching · 30%",decision_rank:"Decision rank · 10%"};
 const selection=new Map();
 let categories=[], criteria=[], weightsEdited=false, searchSeq=0, guideSeq=0;
+const booleanFilters={"no-key":"No API key",commercial:"Commercial use","no-billing":"No billing setup"};
+const selectDefaults={category:"auto",access:"any",ranking:"report"};
+const searchParams={category:"category",access:"access",ranking:"ranking","no-key":"no_key",commercial:"commercial","no-billing":"no_billing"};
+let guideTrigger=null;
+function hasSearch(){return Boolean($("need").value.trim()||$("category").value!=="auto");}
+function searchAddress(payload,nav="push"){
+  const url=new URL(location.href);
+  url.hash="";
+  for(const key of ["q",...Object.values(searchParams)])url.searchParams.delete(key);
+  if(payload){
+    if(payload.query)url.searchParams.set("q",payload.query);
+    for(const [id,param] of Object.entries(searchParams)){
+      const value=payload[param];
+      if(typeof value==="boolean" ? value : value!==selectDefaults[id])url.searchParams.set(param,typeof value==="boolean"?"1":value);
+    }
+  }
+  if(nav==="push"&&url.href!==location.href)history.pushState(null,"",url);
+  $("copy-search").disabled=!payload;
+  $("share-status").textContent="";
+  $("share-link").hidden=true;
+  return url.href;
+}
+function restoreSearch(){
+  const params=new URLSearchParams(location.search);
+  $("need").value=(params.get("q")||"").trim().slice(0,300);
+  for(const [id,def] of Object.entries(selectDefaults)){
+    const candidate=params.get(searchParams[id]);
+    $(id).value=[...$(id).options].some(o=>o.value===candidate)?candidate:def;
+  }
+  for(const id of Object.keys(booleanFilters))$(id).checked=params.get(searchParams[id])==="1";
+  weightsEdited=false;
+  renderWeights();renderCategories();
+  if(hasSearch())find(null,false,"restore");
+  else resetResults();
+}
+function resetResults(){
+  searchSeq++;guideSeq++;clearCompare();
+  $("beginner-guide").hidden=true;
+  $("provider-cards").replaceChildren();
+  $("provider-cards").setAttribute("aria-busy","false");
+  $("provider-status").textContent="Search by task or pick a category to see ranked options.";
+  $("method-pill").hidden=true;
+  $("active-filters").hidden=true;
+  $("copy-search").disabled=true;
+  $("share-link").hidden=true;
+  $("share-status").textContent="";
+}
+function removeFilter(id){
+  if(id in selectDefaults)$(id).value=selectDefaults[id];
+  else $(id).checked=false;
+  renderCategories();
+  if(hasSearch())find();else{searchAddress(null);resetResults();$("need").focus();}
+}
+function filterSummary(applied={}){
+  const summary=$("active-filters"), chips=[];
+  for(const [id,def] of Object.entries(selectDefaults)){
+    if($(id).value===def)continue;
+    chips.push([id,$(id).selectedOptions[0].textContent]);
+  }
+  for(const [id,label] of Object.entries(booleanFilters))if($(id).checked)chips.push([id,label]);
+  const inferred=Object.entries(booleanFilters).filter(([id])=>!$(id).checked&&applied[searchParams[id]])
+    .map(([,label])=>label);
+  if($("access").value==="any"&&applied.access&&applied.access!=="any")
+    inferred.push(accessLabels[applied.access]||applied.access);
+  summary.hidden=!(chips.length||inferred.length);
+  summary.replaceChildren(node("span","ACTIVE FILTERS","eyebrow"),...chips.map(([id,label])=>{
+    const b=button(label+" ×",()=>removeFilter(id));b.className="quiet";
+    b.setAttribute("aria-label","Remove filter: "+label);return b;
+  }));
+  if(inferred.length)summary.append(node("span","From your search: "+inferred.join(" · "),"badge"));
+}
+function renderRecovery(result){
+  const panel=node("section","","glass recovery");
+  const actions=node("div","","recovery-actions");
+  const restrictive=$("access").value!=="any"||Object.keys(booleanFilters).some(id=>$(id).checked);
+  panel.append(node("h3","No matching providers"),node("p",restrictive?"Try allowing more access types. Some providers offer sandbox instead of free production access.":"Try a shorter task description or browse another API category.","muted"));
+  if(restrictive)actions.append(button("Remove access restrictions",()=>{
+    $("access").value="any";
+    for(const id of Object.keys(booleanFilters))$(id).checked=false;
+    find(null,true);
+  }));
+  actions.append(button("Edit search",()=>$("need").focus()),anchorLocal("Browse categories","#explore"));
+  panel.append(actions);result.append(panel);
+}
+function anchorLocal(text,url){const a=node("a",text);a.href=url;return a;}
 function selectCategory(id) {
   if (![...$("category").options].some(o=>o.value===id))return;
   $("category").value=id;
@@ -66,6 +151,7 @@ async function loadCatalog() {
     renderCategories();
     renderWeights();
   }catch(e){ $("category-status").textContent="Category catalog unavailable: "+e.message; }
+  restoreSearch();
 }
 function renderWeights(){
   const total=criteria.reduce((n,c)=>n+Number(c.weight||0),0);
@@ -131,7 +217,9 @@ function providerCard(c,idx){
     renderCompare();
   });
   select.dataset.compare=c.id;select.setAttribute("aria-pressed",String(selection.has(c.id)));
-  actions.append(button("Open beginner guide",()=>openGuide(c)),select);
+  const guide=button("Open beginner guide",()=>{guideTrigger=guide;openGuide(c);});
+  guide.setAttribute("aria-label","Open beginner guide for "+c.name);
+  actions.append(guide,select);
   card.append(links,node("p",c.checked?"Checked "+c.checked:"Source-linked plan","muted"),actions);
   return card;
 }
@@ -159,13 +247,20 @@ function renderCompare(){
   }
   table.append(body);$("compare-table").replaceChildren(table);
 }
-async function find(event, jump=false) {
+async function find(event, jump=false, nav="push") {
   if(event)event.preventDefault();
+  if(!hasSearch()){
+    searchAddress(null,nav);resetResults();
+    $("provider-status").textContent="Describe your task or pick a category first.";
+    $("need").focus();return;
+  }
   const run=++searchSeq;guideSeq++;
   $("beginner-guide").hidden=true;
   const result=$("provider-cards"), status=$("provider-status");
   status.textContent="Checking the local provider catalog…";
   result.replaceChildren();
+  result.setAttribute("aria-busy","true");
+  $("copy-search").disabled=true;
   $("method-pill").hidden=true;
   const payload={query:$("need").value,category:$("category").value,access:$("access").value,ranking:$("ranking").value,
     no_key:$("no-key").checked,commercial:$("commercial").checked,no_billing:$("no-billing").checked};
@@ -173,10 +268,12 @@ async function find(event, jump=false) {
     const weights=Object.fromEntries([...$("ranking-weights").querySelectorAll("input")].map(f=>[f.dataset.factor,Number(f.value)]));
     const total=Object.values(weights).reduce((a,b)=>a+b,0);
     if(!total||!Object.values(weights).every(v=>Number.isFinite(v)&&v>=0&&v<=100)){
-      status.textContent="Enter ranking weights between 0 and 100, with at least one above zero.";return;
+      status.textContent="Enter ranking weights between 0 and 100, with at least one above zero.";result.setAttribute("aria-busy","false");return;
     }
     payload.weights=Object.fromEntries(Object.entries(weights).map(([id,value])=>[id,value/total]));
   }
+  filterSummary();
+  searchAddress(payload,nav);
   try{
     const data=await api("/api/providers/recommend",payload);
     if(run!==searchSeq)return;
@@ -186,8 +283,10 @@ async function find(event, jump=false) {
       for(const choice of data.options)result.append(button(data.categories?.[choice]||categories.find(c=>c.id===choice)?.name||choice,()=>{
         $("category").value=choice;renderCategories();find(null,true);
       }));
+      if(jump)$("providers-results").scrollIntoView({block:"start"});
       return;
     }
+    filterSummary(data.filters);
     status.textContent=data.cards.length ? data.cards.length+" APIs · "+(data.message||"Sorted by fit for your task.") : data.message;
     $("method-pill").textContent=payload.ranking==="report" ? "Report blend" : payload.ranking.toUpperCase();
     $("method-pill").hidden=!data.cards.length;
@@ -197,8 +296,10 @@ async function find(event, jump=false) {
     }
     renderCompare();
     result.append(...data.cards.map(providerCard));
+    if(!data.cards.length)renderRecovery(result);
     if(jump)$("providers-results").scrollIntoView({block:"start"});
-  }catch(error){if(run===searchSeq){clearCompare();status.textContent=error.message;}}
+  }catch(error){if(run===searchSeq){clearCompare();status.textContent=error.message;result.append(button("Try again",()=>find(null,true)));}}
+  finally{if(run===searchSeq)result.setAttribute("aria-busy","false");}
 }
 async function openGuide(card){
   const run=++guideSeq;
@@ -280,7 +381,10 @@ function renderStarter(out,message,g){
 }
 $("recommend").addEventListener("submit",e=>find(e,true));
 $("category-query").addEventListener("input",renderCategories);
-$("category").addEventListener("change",renderCategories);
+$("category").addEventListener("change",()=>{
+  renderCategories();
+  if(hasSearch())find();else{searchAddress(null);resetResults();}
+});
 $("clear-compare").addEventListener("click",clearCompare);
 $("reset-weights").addEventListener("click",()=>{weightsEdited=false;renderWeights();});
 for(const chip of document.querySelectorAll("[data-q]"))chip.addEventListener("click",()=>{
@@ -290,6 +394,34 @@ for(const chip of document.querySelectorAll("[data-q]"))chip.addEventListener("c
 });
 for(const chip of document.querySelectorAll("[data-category]"))chip.addEventListener("click",()=>selectCategory(chip.dataset.category));
 for(const key of ["access","ranking","no-key","commercial","no-billing"]){
-  $(key).addEventListener("change",()=>{if($("need").value.trim()||$("category").value!=="auto")find();});
+  $(key).addEventListener("change",()=>{if(hasSearch())find();});
 }
+$("reset-search").addEventListener("click",()=>{
+  searchAddress(null);
+  restoreSearch();
+  $("category-query").value="";renderCategories();$("need").focus();
+});
+$("copy-search").addEventListener("click",async ()=>{
+  const current=new URL(location.href);
+  const url=new URL(current.pathname,current.origin);
+  for(const name of ["q",...Object.values(searchParams)]){
+    if(current.searchParams.has(name))url.searchParams.set(name,current.searchParams.get(name));
+  }
+  try{
+    if(!navigator.clipboard)throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(url.href);
+    $("share-status").textContent="Search link copied. Custom weights aren’t included.";
+  }catch{
+    const link=$("share-link");link.value=url.href;link.hidden=false;link.focus();link.select();
+    $("share-status").textContent="Copy the selected link. Custom weights aren’t included.";
+  }
+});
+$("close-guide").addEventListener("click",()=>{
+  guideSeq++;$("beginner-guide").hidden=true;
+  if(guideTrigger?.isConnected)guideTrigger.focus();
+});
+const compareTable=$("compare-table");
+compareTable.tabIndex=0;compareTable.setAttribute("role","region");
+compareTable.setAttribute("aria-label","Scrollable provider comparison");
+window.addEventListener("popstate",restoreSearch);
 loadCatalog();

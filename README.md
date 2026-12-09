@@ -1,7 +1,11 @@
-# API Lens v6
+# API Lens v6.1
 ## API Recommendation and Query Assistant, rebuilt as a portfolio project
 
 Describe a task, compare providers and their documented plans, then learn how to use the chosen API. The recommendation screen runs locally, never asks for a provider key, and never executes generated requests.
+
+### V6.1 product baseline
+
+V6.1 improves filter visibility, recovery from empty results, and sharing a comparison search. It also corrects four natural-language edge cases. The [product baseline](docs/PRODUCT-BASELINE.md) records the scope and the fixed tests: 15/19 passed on v6.0, 19/19 on v6.1.
 
 ### What's new in v6
 

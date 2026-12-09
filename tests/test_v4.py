@@ -88,7 +88,7 @@ def test_v4_http_comparison_filters_and_handoff(monkeypatch):
     monkeypatch.delenv("APILENS_SEMANTIC", raising=False)
     monkeypatch.delenv("APILENS_CONTRACTS", raising=False)
     with TestClient(app) as client:
-        assert client.get("/api/health").json()["version"] == "6.0.0"
+        assert client.get("/api/health").json()["version"] == "6.1.0"
         auto = client.get("/api/workbench/compare/demo").json()
         before = json.loads((EXAMPLES/"inventory-before.json").read_text())
         after = json.loads((EXAMPLES/"inventory-after.json").read_text())

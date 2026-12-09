@@ -130,6 +130,8 @@ def requested_case(category, query):
     tag = DEFAULT_USE.get(category, "docs")
     if category == "weather" and re.search(r"\b(forecast|tomorrow|next [23] days|will it rain)\b",query):
         tag = "forecast"
+    if category == "news" and re.search(r"\b(?:sentiment (?:analysis|scoring|classification) (?:model|api|endpoint)|classify (?:stock|news) sentiment|predict sentiment)\b", query):
+        return None  # News feeds supply articles, not a trained sentiment model.
     invalid = UNSUPPORTED.get(category)
     if invalid and re.search(invalid, query):
         short_forecast = category == "weather" and re.search(r"\bforecast\s+for\s+[123]\s+days\b",query)
@@ -217,15 +219,24 @@ def recommend(query, category="auto", no_key=False, commercial=False, no_billing
     if not use:
         return {"status":"unsupported","category":cat,"cards":[],
                 "message":"This specific capability is not verified in the local catalog."}
-    no_key = no_key or bool(re.search(r"\b(no|without|zero)\s+(?:an?\s+)?(?:api\s+key|key|signup|sign-up|account)\b",q))
+    # Normalize curly apostrophes and hyphen/space variants of sign-up.
+    constraints = q.replace("’", "'")
+    no_key = no_key or bool(re.search(
+        r"\b(?:(?:no|without|zero)\s+|(?:do not|don't)\s+(?:have|want)\s+|"
+        r"(?:avoid|skip)\s+)(?:an?\s+)?(?:api\s+keys?|keys?|sign[ -]?up|registration|account)\b",
+        constraints,
+    ))
     no_billing = no_billing or bool(re.search(r"\b(no|without)\s+(?:a\s+)?(?:credit card|billing|payment method)\b",q))
     commercial = commercial or bool(re.search(COMMERCIAL,re.sub(r"\bnon[ -]?commercial\b","",q)))
     free = bool(re.search(r"\b(free|zero[ -]cost|no[ -]cost)\b",q))
     if access == "any":
-        if re.search(r"\b(production|live payment|real payments)\b",q):
-            access = "production"
-        elif re.search(r"\b(sandbox|test mode)\b",q):
+        scope = re.sub(r"\b(?:no|not|without)\s+(?:live|real|production)(?:\s+(?:upi|payments?))?\b", "", q)
+        if re.search(r"\b(sandbox|test mode|simulat\w*)\b",scope):
             access = "sandbox"
+        elif re.search(r"\b(production|live payments?|real payments?)\b",scope) or (
+            cat == "upi" and re.search(r"\b(live|real money|real transaction)\b",scope)
+        ):
+            access = "production"
     street = cat == "geocoding" and bool(re.search(r"\b(street|address)\b",q))
     candidates, factors = [], []
     group = [row for row in catalog().values() if row["category"] == cat]

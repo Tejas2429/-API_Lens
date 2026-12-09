@@ -1,0 +1,21 @@
+[
+  {"id":"R01","flow":"Recommend","query":"I need free weather in Bengaluru","status":"matched","category":"weather","first":"weatherapi","minimum":3},
+  {"id":"R02","flow":"Recommend","query":"Weather forecast in Chennai tomorrow","status":"matched","category":"weather","include":["weatherapi","open-meteo"],"exclude":["openweather"]},
+  {"id":"R03","flow":"Recommend","query":"Compare two APIs for map tiles","status":"matched","category":"maps","include":["maptiler-cloud","osm-standard-tiles"]},
+  {"id":"R04","flow":"Recommend","query":"Flight tracking and flight status","status":"matched","category":"flights","first":"aviationstack-flights","exclude":["duffel-flights-test"]},
+  {"id":"R05","flow":"Recommend","query":"Find books by ISBN","status":"matched","category":"books","include":["open-library","google-books"]},
+  {"id":"R06","flow":"Recommend","query":"USD to INR exchange rate without an API key","status":"matched","category":"currency","include":["frankfurter","exchangerate"],"auth":"none"},
+  {"id":"A01","flow":"Access and cost","query":"Free UPI API","status":"matched","category":"upi","include":["razorpay-upi-test","cashfree-upi-test"],"access":"sandbox"},
+  {"id":"A02","flow":"Access and cost","query":"Free UPI API","input":{"access":"production"},"status":"no_match","category":"upi","exact_count":0},
+  {"id":"A03","flow":"Access and cost","query":"Need a free live UPI API","status":"no_match","category":"upi","exact_count":0},
+  {"id":"A04","flow":"Access and cost","query":"Free weather in Bengaluru with no sign up","status":"matched","category":"weather","exact_count":1,"first":"open-meteo","auth":"none"},
+  {"id":"A05","flow":"Access and cost","query":"Weather in Bengaluru and I don't have an API key","status":"matched","category":"weather","exact_count":1,"first":"open-meteo","auth":"none"},
+  {"id":"A06","flow":"Access and cost","query":"Weather for a commercial app","status":"matched","category":"weather","exclude":["open-meteo"],"commercial":"allowed"},
+  {"id":"A07","flow":"Access and cost","query":"Translate Kannada to English with no billing","status":"matched","category":"translation","first":"mymemory","exclude":["google-translate"],"billing":"no"},
+  {"id":"A08","flow":"Access and cost","query":"Live flight fares for production","status":"no_match","category":"flights","exact_count":0},
+  {"id":"U01","flow":"Ambiguity and scope","query":"Travel API","status":"choose_category","options":["flights","hotels","travel-activities","transit"]},
+  {"id":"U02","flow":"Ambiguity and scope","query":"weather and book metadata","status":"choose_category","options":["weather","books"]},
+  {"id":"U03","flow":"Ambiguity and scope","query":"Stock news sentiment analysis model","status":"unsupported","exact_count":0},
+  {"id":"U04","flow":"Ambiguity and scope","query":"live currency exchange rates for intraday trading","status":"unsupported","category":"currency","exact_count":0},
+  {"id":"U05","flow":"Ambiguity and scope","query":"Weather radar and past weather","status":"unsupported","category":"weather","exact_count":0}
+]

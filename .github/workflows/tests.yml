@@ -18,3 +18,4 @@ jobs:
       - run: python -m apilens.verify_workbench --min-top1 14 --max-false-candidates 0
       - run: python -m apilens.verify_workbench --questions data/workbench_challenge_v4.tsv --min-top1 7 --max-false-candidates 0
       - run: python -m apilens.specdiff
+      - run: python scripts/product_baseline.py --verify

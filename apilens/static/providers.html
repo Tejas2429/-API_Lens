@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>API Lens · API Discovery Lab</title>
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/providers.css">
@@ -32,7 +33,8 @@
   <h2 id="start">What do you need an API for?</h2>
   <form id="recommend">
     <label for="need">Describe your task</label>
-    <div class="query-row"><input id="need" maxlength="300" placeholder="I need free weather in Bengaluru"><button class="primary" type="submit">Find APIs →</button></div>
+    <div class="query-row"><input id="need" aria-describedby="search-privacy" maxlength="300" placeholder="I need free weather in Bengaluru"><button class="primary" type="submit">Find APIs →</button></div>
+    <p id="search-privacy" class="muted search-note">Search text is saved in the address bar. Don’t enter credentials or private data.</p>
     <div class="refine">
       <label>Category<select id="category"><option value="auto">Detect from task</option></select></label>
       <label>Access type<select id="access"><option value="any">Any access type</option><option value="production">Hosted production access</option><option value="public">Public API</option><option value="free_tier">Free hosted tier</option><option value="sandbox">Sandbox only</option><option value="self_hosted">Self-hosted</option></select></label>
@@ -49,6 +51,9 @@
       <div id="ranking-weights"></div>
       <button type="button" id="reset-weights" class="quiet">Reset weights</button>
     </details>
+    <div class="search-tools"><button type="button" id="reset-search" class="quiet">Reset search</button><button type="button" id="copy-search" class="quiet" disabled>Copy search link</button></div>
+    <p id="share-status" class="muted search-note" aria-live="polite"></p>
+    <input id="share-link" type="url" readonly hidden aria-label="Search link to copy">
   </form>
   <div class="quick" aria-label="Example searches">
     <span>TRY</span>
@@ -66,15 +71,16 @@
 </section>
 <section id="providers-results" aria-labelledby="results-title">
   <div class="section-intro"><div><p class="eyebrow">COMPARE</p><h2 id="results-title">Compare API providers</h2></div><span id="method-pill" class="badge" hidden></span></div>
-  <p id="provider-status" class="muted" aria-live="polite">Search by task or pick a category to see ranked options.</p>
-  <div id="provider-cards"></div>
+  <p id="provider-status" class="muted" role="status" aria-live="polite">Search by task or pick a category to see ranked options.</p>
+  <div id="active-filters" class="active-filters" role="group" aria-label="Active filters" hidden></div>
+  <div id="provider-cards" aria-busy="false"></div>
   <section class="glass compare-panel" id="compare-panel" hidden aria-labelledby="compare-title">
     <div class="section-intro"><div><p class="eyebrow">SHORTLIST</p><h2 id="compare-title" tabindex="-1">Side-by-side comparison</h2></div><button type="button" id="clear-compare" class="quiet">Clear selection</button></div>
     <p id="compare-status" class="muted" aria-live="polite"></p><div id="compare-table"></div>
   </section>
 </section>
 <section class="glass guide-panel" id="beginner-guide" aria-labelledby="guide-heading" hidden>
-  <p class="eyebrow">FIRST REQUEST</p><h2 id="guide-heading" tabindex="-1">Beginner guide</h2>
+  <div class="section-intro"><div><p class="eyebrow">FIRST REQUEST</p><h2 id="guide-heading" tabindex="-1">Beginner guide</h2></div><button type="button" id="close-guide" class="quiet">Close guide</button></div>
   <div id="guide-body"></div>
 </section>
 </main>

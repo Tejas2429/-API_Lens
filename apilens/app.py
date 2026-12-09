@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
     indexed.cache_clear()
 
 
-app = FastAPI(title="API Lens", version="6.0.0", lifespan=lifespan)
+app = FastAPI(title="API Lens", version="6.1.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(workbench_router)
 app.include_router(provider_router)

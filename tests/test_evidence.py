@@ -92,4 +92,4 @@ def test_api_returns_explanation_and_allows_v1_comparison(monkeypatch):
         assert "compensation" in modern["evidence"]["unmatched"]
         assert legacy["status"] == "supported"
         assert legacy["verifier"] == "legacy"
-        assert client.get("/api/health").json()["version"] == "6.0.0"
+        assert client.get("/api/health").json()["version"] == "6.1.0"
