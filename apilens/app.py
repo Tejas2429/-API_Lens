@@ -1,4 +1,4 @@
-"""FastAPI boundary. The app never executes the endpoints it recommends."""
+"""FastAPI boundary. Discovery is offline; the lab can opt in to fixed read-only demos."""
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from functools import lru_cache
@@ -17,6 +17,7 @@ from .evidence import EvidenceEngine
 from .search import SearchEngine
 from .workbench import indexed
 from .discovery import catalog, categories
+from .plan_lab import router as plan_router, lab_catalog
 from .provider_api import router as provider_router
 from .workbench_api import router as workbench_router
 
@@ -37,16 +38,18 @@ async def lifespan(app: FastAPI):
     engine()  # Fail at startup if the selected catalog or model cannot load.
     catalog()  # Validate provider entries and category labels.
     categories()
+    lab_catalog()
     indexed()  # Validate the configured offline workbench snapshot at startup.
     yield
     engine.cache_clear()
     indexed.cache_clear()
 
 
-app = FastAPI(title="API Lens", version="6.1.0", lifespan=lifespan)
+app = FastAPI(title="API Lens", version="7.0.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(workbench_router)
 app.include_router(provider_router)
+app.include_router(plan_router)
 
 
 class SearchRequest(BaseModel):

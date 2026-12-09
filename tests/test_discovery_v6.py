@@ -80,7 +80,7 @@ def test_catalog_and_guides_http_v6(monkeypatch):
     with TestClient(app) as client:
         meta = client.get("/api/providers/catalog").json()
         assert meta["total_providers"] == 68 and len(meta["categories"]) == 50
-        assert client.get("/api/health").json()["version"] == "6.1.0"
+        assert client.get("/api/health").json()["version"] == "7.0.0"
         assert "Know what" in client.get("/").text
         assert client.post("/api/providers/recommend",json={"category":"no-such-category"}).status_code == 422
         assert client.post("/api/providers/recommend",json={"category":"maps","weights":{"unknown":5}}).status_code == 422

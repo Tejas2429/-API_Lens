@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>API Lens · Plan Fit &amp; First Request Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/providers.css">
+<link rel="stylesheet" href="/static/plan_lab.css">
+<script defer src="/static/plan_lab.js"></script>
+</head>
+<body class="lens">
+<a class="skip" href="#main">Skip to Plan Fit</a>
+<header class="lens-top"><div class="shell nav">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">◈</span> API Lens</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="/">Explore APIs</a><a href="#plan">Plan Fit</a><a href="#lab">Request Lab</a></nav>
+</div></header>
+<main id="main" class="shell lab-page">
+<section class="lab-intro">
+<p class="eyebrow"><span class="signal" aria-hidden="true"></span> API DISCOVERY LAB · V7</p>
+<h1>Pick a plan.<br><em>Make the first request.</em></h1>
+<p>Check what a documented plan actually allows, then learn with a safe sample. This curated lab covers weather, maps, travel, UPI, and webhooks.</p>
+</section>
+<section class="glass lab-panel" id="plan" aria-labelledby="plan-title">
+<p class="eyebrow">01 · CHECK ELIGIBILITY</p>
+<h2 id="plan-title">Plan Fit</h2>
+<p class="muted">Required terms come before ranking. “Unverified” means the catalog doesn’t have enough current evidence, not that the API can’t do it.</p>
+<div class="lab-bar" aria-label="Try an example brief">
+<button class="quiet" type="button" data-preset="weather">7-day commercial forecast</button>
+<button class="quiet" type="button" data-preset="maps">Offline map</button>
+<button class="quiet" type="button" data-preset="upi">Live UPI</button>
+</div>
+<form id="fit-form">
+<div class="lab-grid">
+<label>What are you building?<select name="task" id="task" required><option value="">Loading tasks…</option></select></label>
+<label>Environment<select name="environment"><option value="any">Any</option><option value="production">Production</option><option value="sandbox">Sandbox</option></select></label>
+<label id="days-field">Forecast days<input name="forecast_days" type="number" min="1" max="365" placeholder="Optional"></label>
+<label>Calls per day<input name="per_day" type="number" min="1" max="100000000" placeholder="Optional"></label>
+<label>Calls per month<input name="per_month" type="number" min="1" max="100000000" placeholder="Optional"></label>
+</div>
+<div class="lab-bar">
+<label class="check"><input name="permanent_free" type="checkbox" checked> Permanent free production</label>
+<label class="check"><input name="commercial" type="checkbox"> Commercial use</label>
+<label class="check"><input name="no_key" type="checkbox"> No API key</label>
+<label class="check"><input name="no_billing" type="checkbox"> No billing setup</label>
+<label class="check" id="offline-field" hidden><input name="offline" type="checkbox"> Offline downloads</label>
+</div>
+<button type="submit" class="primary">Check plan fit</button>
+</form>
+<p id="fit-status" class="muted" role="status"></p>
+<div id="fit-rows" class="lab-results"></div>
+</section>
+<section class="glass lab-panel" id="lab" aria-labelledby="lab-title">
+<p class="eyebrow">02 · TRY THE EXAMPLE</p>
+<h2 id="lab-title" tabindex="-1">First Request Lab</h2>
+<p class="muted">Mocks are illustrative fixtures, not provider responses. Running a request never changes the Plan Fit verdict.</p>
+<div class="lab-grid">
+<label>Example<select id="example"><option value="">Loading examples…</option></select></label>
+<label>Mock scenario<select id="scenario"><option value="success">Successful response</option><option value="rate_limit">429 · rate limit</option><option value="trial" disabled>WeatherAPI trial · seven days</option></select></label>
+</div>
+<p id="example-note"></p>
+<div id="example-links" class="lab-bar"></div>
+<div class="lab-bar">
+<button class="primary" id="run-mock" type="button">Run mock</button>
+<button class="quiet" id="run-live" type="button" hidden>Run fixed live example</button>
+</div>
+<label class="check" id="live-consent-label" hidden><input id="live-consent" type="checkbox"> I’m using this for a non-commercial demo and agree to contact Open-Meteo.</label>
+<p id="lab-status" class="muted" role="status"></p>
+<div class="lab-outputs">
+<div><h3>Request &amp; starter code</h3>
+<p id="request-line" class="lab-path"></p>
+<div class="lab-bar">
+<label>Target<select id="target"><option value="mock">Local mock</option><option value="provider">Provider (run locally)</option></select></label>
+<label>Language<select id="language"><option value="curl">cURL</option><option value="python">Python</option><option value="javascript">JavaScript</option></select></label>
+<button type="button" class="quiet" id="copy-code">Copy code</button>
+</div>
+<pre id="sample-code" tabindex="0"></pre></div>
+<div><h3>Response</h3><pre id="mock-response" tabindex="0">Run a mock to see a sample response.</pre><ul id="fields"></ul></div>
+</div>
+</section>
+<footer class="muted">API Lens v7 · Source dates describe a manual review, not an uptime guarantee.</footer>
+</main>
+</body>
+</html>

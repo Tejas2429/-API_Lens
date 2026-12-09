@@ -1,0 +1,322 @@
+[
+  {
+    "id": "om-forecast",
+    "provider": "Open-Meteo",
+    "domain": "Weather",
+    "task": "forecast",
+    "title": "Daily forecast",
+    "path": "GET /v1/forecast",
+    "plan": "Free hosted",
+    "environment": "production",
+    "documentation": "https://open-meteo.com/en/docs",
+    "terms": "https://open-meteo.com/en/pricing",
+    "commercial": false,
+    "auth": "none",
+    "permanent": true,
+    "fixture": {
+      "daily": {
+        "time": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "temperature_2m_max": [
+          26.1,
+          25.8,
+          25.4
+        ]
+      },
+      "daily_units": {
+        "temperature_2m_max": "°C"
+      }
+    },
+    "fields": {
+      "daily.time": "Dates in the selected timezone.",
+      "daily.temperature_2m_max": "The maximum temperature for each matching date."
+    },
+    "setup": "Start with the fixed Bengaluru coordinates. Run live only for non-commercial use. Forecast lengths may vary by model.",
+    "checked": "2026-12-09",
+    "forecast_days": 16,
+    "quota_day": 10000,
+    "billing": false
+  },
+  {
+    "id": "om-current",
+    "provider": "Open-Meteo",
+    "domain": "Weather",
+    "task": "current",
+    "title": "Current temperature",
+    "path": "GET /v1/forecast",
+    "plan": "Free hosted",
+    "environment": "production",
+    "documentation": "https://open-meteo.com/en/docs",
+    "terms": "https://open-meteo.com/en/pricing",
+    "commercial": false,
+    "auth": "none",
+    "permanent": true,
+    "fixture": {
+      "current": {
+        "time": "2026-12-09T17:00",
+        "temperature_2m": 24.6
+      },
+      "current_units": {
+        "temperature_2m": "°C"
+      }
+    },
+    "fields": {
+      "current.time": "Timestamp of the reported conditions.",
+      "current.temperature_2m": "Temperature; see current_units for the unit."
+    },
+    "setup": "Start with the fixed Bengaluru coordinates. Run live only for non-commercial use.",
+    "checked": "2026-12-09",
+    "quota_day": 10000,
+    "billing": false
+  },
+  {
+    "id": "wa-forecast",
+    "provider": "WeatherAPI.com",
+    "domain": "Weather",
+    "task": "forecast",
+    "title": "Daily forecast",
+    "path": "GET /v1/forecast.json",
+    "plan": "Permanent Free (after trial)",
+    "environment": "production",
+    "documentation": "https://www.weatherapi.com/docs/",
+    "terms": "https://www.weatherapi.com/pricing",
+    "commercial": true,
+    "auth": "key",
+    "permanent": true,
+    "fixture": {
+      "forecast": {
+        "forecastday": [
+          {
+            "date": "2026-12-09",
+            "day": {
+              "maxtemp_c": 25.6
+            }
+          }
+        ]
+      }
+    },
+    "fields": {
+      "forecast.forecastday": "One item per forecast date. A single date is shown in this example."
+    },
+    "setup": "Get your own API key from WeatherAPI. New accounts start on a seven-day Business trial. A response on a trial key is not proof of permanent Free eligibility. Keep the key on your server.",
+    "checked": "2026-12-09",
+    "quota_month": 100000,
+    "forecast_days": 3
+  },
+  {
+    "id": "wa-current",
+    "provider": "WeatherAPI.com",
+    "domain": "Weather",
+    "task": "current",
+    "title": "Current conditions",
+    "path": "GET /v1/current.json",
+    "plan": "Permanent Free (after trial)",
+    "environment": "production",
+    "documentation": "https://www.weatherapi.com/docs/",
+    "terms": "https://www.weatherapi.com/pricing",
+    "commercial": true,
+    "auth": "key",
+    "permanent": true,
+    "fixture": {
+      "current": {
+        "temp_c": 24.3,
+        "condition": {
+          "text": "Partly cloudy"
+        }
+      }
+    },
+    "fields": {
+      "current.temp_c": "Temperature in Celsius.",
+      "current.condition.text": "A short description of the conditions."
+    },
+    "setup": "Get your own API key from WeatherAPI. New accounts start on a seven-day Business trial. A response on a trial key is not proof of permanent Free eligibility. Keep the key on your server.",
+    "checked": "2026-12-09",
+    "quota_month": 100000
+  },
+  {
+    "id": "osm-tile",
+    "provider": "OpenStreetMap",
+    "domain": "Maps",
+    "task": "map",
+    "title": "Standard raster map tile",
+    "path": "GET /{z}/{x}/{y}.png",
+    "plan": "Public tile service",
+    "environment": "production",
+    "documentation": "https://operations.osmfoundation.org/policies/tiles/",
+    "terms": "https://operations.osmfoundation.org/policies/tiles/",
+    "commercial": null,
+    "auth": "none",
+    "permanent": true,
+    "fixture": {
+      "content_type": "image/png",
+      "kind": "256 × 256 raster tile",
+      "example_path": "/12/2930/1900.png"
+    },
+    "fields": {
+      "content_type": "The provider sends an image, not JSON. This is a response description.",
+      "example_path": "The URL path selects zoom, column and row."
+    },
+    "setup": "Review the tile usage policy before wiring a map. Show attribution, cache as required, and do not prefetch tiles for offline use. No availability guarantee.",
+    "checked": "2026-12-09",
+    "offline": false,
+    "billing": false
+  },
+  {
+    "id": "duffel-request",
+    "provider": "Duffel",
+    "domain": "Travel",
+    "task": "flight",
+    "title": "Read a flight offer request",
+    "path": "GET /air/offer_requests/{id}",
+    "plan": "Test Mode",
+    "environment": "sandbox",
+    "documentation": "https://duffel.com/docs/api/v2/offer-requests/get-offer-request-by-id",
+    "terms": "https://duffel.com/docs/api/overview/test-mode",
+    "commercial": null,
+    "auth": "key",
+    "permanent": null,
+    "fixture": {
+      "data": {
+        "id": "orq_mock",
+        "live_mode": false,
+        "passengers": [
+          {
+            "type": "adult"
+          }
+        ]
+      }
+    },
+    "fields": {
+      "data.id": "Identifier from a previous test offer request.",
+      "data.live_mode": "False means this fixture illustrates test mode."
+    },
+    "setup": "A test token and a previously created test offer request are needed outside the mock. This lab does not book flights.",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "duffel-offers",
+    "provider": "Duffel",
+    "domain": "Travel",
+    "task": "flight",
+    "title": "List flight offers",
+    "path": "GET /air/offers",
+    "plan": "Test Mode",
+    "environment": "sandbox",
+    "documentation": "https://duffel.com/docs/api/offers/get-offers",
+    "terms": "https://duffel.com/docs/api/overview/test-mode",
+    "commercial": null,
+    "auth": "key",
+    "permanent": null,
+    "fixture": {
+      "data": [
+        {
+          "id": "off_mock",
+          "total_amount": "52.00",
+          "total_currency": "GBP"
+        }
+      ]
+    },
+    "fields": {
+      "data[0].id": "Identifier for an illustrative offer.",
+      "data[0].total_amount": "A simulated price, not a purchasable fare."
+    },
+    "setup": "Use a test token and the offer_request_id from a previous test request. This example never sends an order.",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "rz-pay",
+    "provider": "Razorpay",
+    "domain": "UPI",
+    "task": "upi",
+    "title": "Inspect a simulated UPI payment",
+    "path": "GET /v1/payments/{id}",
+    "plan": "Test Mode",
+    "environment": "sandbox",
+    "documentation": "https://razorpay.com/docs/api/payments/fetch-with-id/",
+    "terms": "https://razorpay.com/docs/payments/payments/test-card-details/",
+    "commercial": null,
+    "auth": "key",
+    "permanent": null,
+    "fixture": {
+      "id": "pay_mock",
+      "method": "upi",
+      "status": "captured",
+      "amount": 5000,
+      "currency": "INR"
+    },
+    "fields": {
+      "status": "State of the simulated payment.",
+      "amount": "Amount in minor units. 5000 paise represents ₹50 in this example."
+    },
+    "setup": "Outside the mock, use a test key pair and a test payment ID. No money moves; this lab never creates a payment.",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "stripe-hook",
+    "provider": "Stripe",
+    "domain": "Webhooks",
+    "task": "webhook",
+    "title": "Read a checkout completion event",
+    "path": "INCOMING POST · checkout.session.completed",
+    "plan": "Sandbox example",
+    "environment": "sandbox",
+    "documentation": "https://docs.stripe.com/webhooks",
+    "terms": "https://docs.stripe.com/webhooks",
+    "commercial": null,
+    "auth": "key",
+    "permanent": null,
+    "fixture": {
+      "id": "evt_mock",
+      "type": "checkout.session.completed",
+      "livemode": false,
+      "data": {
+        "object": {
+          "id": "cs_test_mock",
+          "payment_status": "paid"
+        }
+      }
+    },
+    "fields": {
+      "type": "Event name to dispatch in your handler.",
+      "data.object.payment_status": "Payment state in this example. Not evidence of a real payment."
+    },
+    "setup": "In a real handler verify the signature before processing. This fixture is unsigned; do not send it to a production webhook.",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "rz-hook",
+    "provider": "Razorpay",
+    "domain": "Webhooks",
+    "task": "webhook",
+    "title": "Read a captured payment event",
+    "path": "INCOMING POST · payment.captured",
+    "plan": "Test Mode",
+    "environment": "sandbox",
+    "documentation": "https://razorpay.com/docs/webhooks/payloads/payments/",
+    "terms": "https://razorpay.com/docs/payments/payments/test-card-details/",
+    "commercial": null,
+    "auth": "key",
+    "permanent": null,
+    "fixture": {
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_mock",
+            "method": "upi",
+            "status": "captured"
+          }
+        }
+      }
+    },
+    "fields": {
+      "event": "Event name your handler can match.",
+      "payload.payment.entity.id": "Payment ID used for reconciliation; this is fictional."
+    },
+    "setup": "Use test-mode events for integration practice. This sample is unsigned and must not be accepted as a provider event in production.",
+    "checked": "2026-12-09"
+  }
+]

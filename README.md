@@ -1,4 +1,7 @@
-# API Lens v6.1
+# API Lens v7
+
+**New in v7:** [Plan Fit & First Request Lab](docs/V7-PLAN-LAB.md) checks endpoint-level plan requirements and gives beginners ten offline practice examples. Start at `/plan-lab`.
+
 ## API Recommendation and Query Assistant, rebuilt as a portfolio project
 
 Describe a task, compare providers and their documented plans, then learn how to use the chosen API. The recommendation screen runs locally, never asks for a provider key, and never executes generated requests.
