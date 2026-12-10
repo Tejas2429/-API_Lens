@@ -1,5 +1,7 @@
 # API Lens v7
 
+**New: [MCP Server Support](docs/V8-MCP-SERVER.md)** exposes API Lens provider recommendations, guided starters, and endpoint search to AI coding agents over `stdio` (`python -m apilens.mcp_server`) and HTTP (`POST /mcp`, `GET /api/mcp/manifest`).
+
 **New in v7:** [Plan Fit & First Request Lab](docs/V7-PLAN-LAB.md) checks endpoint-level plan requirements and gives beginners ten offline practice examples. Start at `/plan-lab`.
 
 ## API Recommendation and Query Assistant, rebuilt as a portfolio project

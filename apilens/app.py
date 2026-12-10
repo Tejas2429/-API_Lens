@@ -20,6 +20,7 @@ from .discovery import catalog, categories
 from .plan_lab import router as plan_router, lab_catalog
 from .provider_api import router as provider_router
 from .workbench_api import router as workbench_router
+from .mcp_api import router as mcp_router
 
 STATIC = Path(__file__).with_name("static")
 
@@ -50,6 +51,7 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(workbench_router)
 app.include_router(provider_router)
 app.include_router(plan_router)
+app.include_router(mcp_router)
 
 
 class SearchRequest(BaseModel):
