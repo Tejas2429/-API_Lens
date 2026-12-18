@@ -31,7 +31,7 @@
         <label>Service<select id="service"><option value="">All services</option></select></label>
         <label>Authentication<select id="auth"><option value="">Any</option><option value="None">Not required</option><option value="Conditional">Conditional</option><option value="Required">Required</option><option value="Unknown">Unknown</option></select></label>
       </div>
-      <label><input type="checkbox" id="generate-answer"> Generate an AI answer using OpenAI (sends your question and selected catalog excerpts externally)</label>
+      <label><input type="checkbox" id="generate-answer"> Generate an AI answer using Google Gemini (sends your question and selected catalog excerpts externally)</label>
     </form>
     <div class="examples"><span>TRY:</span>
       <button type="button" data-query="Look up a book by ISBN">Book by ISBN</button>
@@ -44,6 +44,6 @@
     <p class="placeholder">Run a search or try an example to see cited endpoint recommendations.</p>
   </section>
 </main>
-<footer class="shell">Catalog search is local · AI answer generation is optional and sends data to OpenAI · No provider API requests executed</footer>
+<footer class="shell">Catalog search is local · AI answer generation is optional and sends data to Google Gemini · No provider API requests executed</footer>
 </body>
 </html>

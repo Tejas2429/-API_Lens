@@ -153,7 +153,7 @@ def search(request: SearchRequest):
 
 @app.post("/api/answer")
 def answer(request: AnswerRequest):
-    """Explicit opt-in sends the question and retrieved catalog records to OpenAI."""
+    """Explicit opt-in sends the question and retrieved catalog records to Gemini."""
     active = engine()
     if request.mode not in active.retriever.modes:
         raise HTTPException(422, detail="This mode requires the optional semantic setup.")
