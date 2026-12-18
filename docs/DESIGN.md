@@ -1,5 +1,7 @@
 # Design and upgrade plan
 
+> Historical design note: subsequent releases added provider-level SAW/TOPSIS and an optional source-linked generated-answer flow. See the current README and `docs/V6.md` for the current capabilities. The older limitations below describe the original endpoint-search design.
+
 ## Problem and scope
 
 API documentation gives you facts about endpoints once you find the right one. This app starts from a task in plain English and shows the operation that best matches it. The target user is a developer deciding which endpoint to read, not someone asking the app to perform an operation. The local catalogue is intentionally limited to five public documentation sets. The system does not test availability of the upstream APIs, contact them on a search, send sample requests, or collect query histories.

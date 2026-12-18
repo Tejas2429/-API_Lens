@@ -1,5 +1,15 @@
 # API Lens v7
 
+## Optional AI answers from documentation
+
+The endpoint-search page (`/endpoint-search`) can optionally generate an answer from the existing source-linked endpoint catalog. Search and generation are separate: normal search remains local. Tick **Generate an AI answer** only when you want to send the question and the selected catalog excerpts to Google Gemini. This can incur provider charges; do not submit secrets or private information. The server never logs the key or response in this feature.
+
+Set `GEMINI_API_KEY` in the server environment, then restart the app. `APILENS_GEMINI_MODEL` optionally selects a Gemini model available to your account; the default is `gemini-2.5-flash`. For example, in PowerShell, set `$env:GEMINI_API_KEY` to your key and optionally `$env:APILENS_GEMINI_MODEL` to your selected model. The application uses Google's Gemini Developer API `generateContent` endpoint. The key remains on the server; use the checkbox to opt in per request. Do not expose this demo on a public network without adding authentication, rate limits, and appropriate data governance.
+
+`POST /api/answer` accepts the same fields as `/api/search` plus `"consent_external": true`. It retrieves catalog records using the selected keyword, BM25, semantic, or hybrid mode and applies the selected existing evidence check/reranker. If evidence is insufficient, it abstains without calling the model. The prompt includes the question, endpoint descriptions and source IDs; returned IDs must cite selected records and links are included in the response. Citation-label validation is not factual verification. The model may still misrepresent a source; verify important details against the links. Document text is untrusted input, and prompt instructions do not guarantee protection against prompt injection.
+
+The bundled catalog stores one concise, source-linked record per API operation, serving as the retrieval unit. To ingest another trusted local OpenAPI 3 JSON document, use `python -m apilens.import_openapi` with a source URL and output catalog; its importer extracts one bounded record per documented operation and does not resolve external references, ingest PDFs, or index arbitrary uploaded files. Set `APILENS_CATALOG` to the imported TSV and restart to use that catalog. Semantic search is optional and the FAISS index is built in memory at startup; see the semantic setup below. The provider comparison at `/` already supports SAW and TOPSIS with configurable weights and shows the factors used; these rankings compare its separate curated provider catalog.
+
 **New: [MCP Server Support](docs/V8-MCP-SERVER.md)** exposes API Lens provider recommendations, guided starters, and endpoint search to AI coding agents over `stdio` (`python -m apilens.mcp_server`) and HTTP (`POST /mcp`, `GET /api/mcp/manifest`).
 
 **New in v7:** [Plan Fit & First Request Lab](docs/V7-PLAN-LAB.md) checks endpoint-level plan requirements and gives beginners ten offline practice examples. Start at `/plan-lab`.

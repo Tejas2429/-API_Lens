@@ -50,7 +50,9 @@ form.addEventListener("submit", async (event) => {
   const filters = {query: byId("query").value, mode: byId("mode").value,
     verifier: byId("verifier").value, service: byId("service").value || null, auth: byId("auth").value || null, k: 5};
   try {
-    const res = await fetch("/api/search", {
+    const generate = byId("generate-answer").checked;
+    if (generate) filters.consent_external = true;
+    const res = await fetch(generate ? "/api/answer" : "/api/search", {
       method: "POST", headers: {"Content-Type": "application/json"},
       signal: request.signal, body: JSON.stringify(filters),
     });
@@ -60,6 +62,20 @@ form.addEventListener("submit", async (event) => {
     }
     const data = await res.json();
     if (pending !== request) return;
+    if (generate) {
+      const panel = node("div", "", "answer");
+      panel.append(node("h2", data.status === "generated" ? "AI answer" : "Not enough evidence"),
+        node("p", data.answer));
+      if (data.notice) panel.append(node("p", data.notice, "muted"));
+      results.replaceChildren(panel);
+      for (const source of data.sources) {
+        const card = node("article", "", "card");
+        card.append(node("h3", "[" + source.id + "] " + source.title),
+          node("p", source.method + " " + source.path), node("p", source.excerpt), sourceLink(source.url));
+        results.append(card);
+      }
+      return;
+    }
     const top = data.recommendations[0];
     const lead = node("div", "", top ? "answer" : "answer empty");
     lead.append(node("h2", top ? "Answer from the catalog" : "Not enough evidence"),

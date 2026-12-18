@@ -21,6 +21,7 @@ from .plan_lab import router as plan_router, lab_catalog
 from .provider_api import router as provider_router
 from .workbench_api import router as workbench_router
 from .mcp_api import router as mcp_router
+from .rag import GenerationError, build_messages, check_citations, generate
 
 STATIC = Path(__file__).with_name("static")
 
@@ -101,6 +102,10 @@ class SearchResponse(BaseModel):
     evidence: EvidenceResponse
 
 
+class AnswerRequest(SearchRequest):
+    consent_external: Literal[True]
+
+
 @app.get("/endpoint-search", include_in_schema=False)
 def index():
     return FileResponse(STATIC / "index.html")
@@ -144,3 +149,31 @@ def search(request: SearchRequest):
             for h in decision.hits
         ] if evidence else [],
     }
+
+
+@app.post("/api/answer")
+def answer(request: AnswerRequest):
+    """Explicit opt-in sends the question and retrieved catalog records to Gemini."""
+    active = engine()
+    if request.mode not in active.retriever.modes:
+        raise HTTPException(422, detail="This mode requires the optional semantic setup.")
+    if request.service and request.service not in {e.service for e in active.retriever.endpoints}:
+        raise HTTPException(422, detail="Unknown service filter.")
+    start = perf_counter()
+    decision = active.search(request.query, request.mode, request.k, request.service, request.auth, request.verifier)
+    retrieval_ms = round((perf_counter() - start) * 1000, 3)
+    if not decision.answer_hit:
+        return {"status": "insufficient_evidence", "answer": "The catalog does not contain enough evidence to answer this question.",
+                "sources": [], "retrieval_ms": retrieval_ms}
+    hits = list(decision.hits)
+    try:
+        generated = generate(build_messages(request.query, hits))
+        cited = check_citations(generated, hits)
+    except GenerationError as error:
+        raise HTTPException(502, detail=str(error)) from None
+    return {"status": "generated", "answer": generated, "retrieval_ms": retrieval_ms,
+            "sources": [{"id": h.endpoint.id, "title": h.endpoint.title,
+                         "service": h.endpoint.service, "method": h.endpoint.method,
+                         "path": h.endpoint.path, "excerpt": h.endpoint.answer,
+                         "url": h.endpoint.url} for h in hits if h.endpoint.id in cited],
+            "notice": "Citation labels were checked; factual support was not automatically verified."}
