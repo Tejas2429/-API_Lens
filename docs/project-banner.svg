@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+ <defs>
+ <linearGradient id="base" x2="1" y2=".45"><stop stop-color="#fff1de"/><stop offset=".47" stop-color="#fffaf6"/><stop offset="1" stop-color="#ffbf85"/></linearGradient>
+ <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity=".32"/></linearGradient>
+ <radialGradient id="sun" cx=".3" cy=".2" r=".8"><stop stop-color="#fff6ca"/><stop offset=".55" stop-color="#ffb15e"/><stop offset="1" stop-color="#fc7937"/></radialGradient>
+ <clipPath id="frame"><rect width="1200" height="300" rx="26"/></clipPath>
+ <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+ </defs><g clip-path="url(#frame)">
+ <rect width="1200" height="300" fill="url(#base)"/>
+ <g filter="url(#soft)" fill="#ffab60"><circle cx="40" cy="320" r="155"/><circle cx="770" cy="-70" r="195"/></g>
+ <circle cx="1092" cy="78" r="127" fill="url(#sun)"/>
+ <circle cx="846" cy="267" r="99" fill="url(#sun)"/>
+ <g fill="url(#glass)" stroke="white" stroke-width="2">
+ <rect x="29" y="25" width="1142" height="250" rx="23"/>
+ <rect x="874" y="51" width="185" height="185" rx="34" transform="rotate(-15 966 143)"/>
+ <rect x="914" y="60" width="185" height="185" rx="34" transform="rotate(12 1006 152)"/>
+ </g><g font-family="Arial, sans-serif"><text x="75" y="88" font-size="19" font-weight="bold" letter-spacing="4" fill="#a3440e">DEVELOPER TOOLS</text>
+ <text x="70" y="177" font-size="76" font-weight="bold" fill="#39231e" letter-spacing="-3">API Lens</text>
+ <text x="75" y="229" font-size="26" fill="#68402f">API discovery  /  Plan comparison  /  Request examples</text></g>
+ <g transform="translate(993 150)" stroke="#ab420d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle r="46" cx="-10" cy="-10"/><path d="M23 23L59 59M-24 -23L-37 -10L-24 3M5 -23L18 -10L5 3M-5 -29L-15 9"/></g></g></svg>
